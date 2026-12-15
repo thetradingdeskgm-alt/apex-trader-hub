@@ -93,34 +93,6 @@ input:disabled{opacity:.5}textarea{resize:vertical}
 .watch-item button.fav{background:#173324}
 .cloud-sync-status{font-size:10px;color:var(--muted);white-space:nowrap;padding:7px 9px;border:1px solid var(--border);border-radius:20px}.cloud-sync-status.syncing{color:#e7bd65}.cloud-sync-status.synced{color:var(--green)}.cloud-sync-status.error{color:var(--red)}
 .journal-tools{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:10px;margin-bottom:16px;align-items:center}.journal-tools input,.journal-tools select{margin:0}.journal-substats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.mini-stat{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:14px}.mini-stat span{display:block;color:var(--muted);font-size:11px}.mini-stat strong{display:block;font-size:18px;margin-top:7px}.trade-meta{color:var(--muted);font-size:10px;margin-top:4px}.pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#17271e;color:#a8c9b4;font-size:10px}.journal-photo{border:1px solid var(--border);background:var(--surface2);color:var(--green);padding:5px 7px;border-radius:5px;font-size:10px;margin-right:4px}.file-note{font-size:10px;color:var(--muted);margin-top:-8px;margin-bottom:14px}.photo-preview{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.photo-preview img{width:110px;height:75px;object-fit:cover;border-radius:7px;border:1px solid var(--border)}.journal-empty{display:none}.export-btn{white-space:nowrap}
-
-/* APEX Market Insights */
-.insights-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:24px;border:1px solid #244332;border-radius:14px;background:radial-gradient(circle at 90% 10%,#183c2a 0,transparent 38%),linear-gradient(135deg,#101c15,#0d1410);margin-bottom:20px}
-.insights-hero h1{margin:8px 0}.insights-hero p{max-width:650px;font-size:12px}
-.insights-badge{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:10px;letter-spacing:1.5px;font-weight:700}
-.insights-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.insights-toolbar select,.insights-toolbar input{max-width:220px;margin:0}
-.insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.insight-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}
-.insight-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
-.insight-symbol{font-size:18px;font-weight:800;letter-spacing:.4px}.insight-meta{color:var(--muted);font-size:10px;margin-top:5px}
-.bias-pill,.status-pill{display:inline-flex;padding:5px 8px;border-radius:30px;font-size:10px;font-weight:700;white-space:nowrap}
-.bias-bullish{color:#42d99b;background:#123525}.bias-bearish{color:#ff8b93;background:#351b20}.bias-neutral{color:#e7c77d;background:#30291a}
-.status-pill{color:#9fb2a5;background:#1a2720}.status-active{color:#42d99b}.status-closed{color:#e7c77d}.status-expired{color:#aab4ad}
-.insight-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
-.insight-level{background:var(--surface2);border:1px solid #223229;border-radius:8px;padding:10px;min-width:0}
-.insight-level span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
-.insight-level strong{font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
-.insight-screenshot-wrap{margin:14px 0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--surface2)}.insight-screenshot{display:block;width:100%;max-height:520px;object-fit:contain;cursor:zoom-in;background:#080d0a}.insight-screenshot-note{padding:7px 10px;color:var(--muted);font-size:10px}.insight-preview{display:none;max-width:100%;max-height:220px;margin:9px 0;border:1px solid var(--border);border-radius:8px}.insight-preview.show{display:block}.insight-image-viewer{position:fixed;inset:0;background:#000e;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.insight-image-viewer.show{display:flex}.insight-image-viewer img{max-width:96vw;max-height:92vh;object-fit:contain}.insight-image-viewer button{position:absolute;top:16px;right:20px;background:#18231d;color:#fff;border:1px solid #526357;border-radius:8px;padding:9px 13px;cursor:pointer}.insight-analysis{font-size:12px;line-height:1.65;color:#c6d3ca;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
-.insight-card-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px;margin-top:14px}
-.insight-actions{display:flex;gap:6px;flex-wrap:wrap}.insight-actions button{font-size:10px}
-.insight-admin{margin-bottom:18px;border-color:#27533c}.insight-admin summary{cursor:pointer;color:var(--green);font-weight:700;padding:2px}.insight-admin-form{margin-top:18px}
-.insight-admin-form .form-grid{gap:12px}.insight-admin-form label{margin-bottom:10px}
-.insight-message{padding:12px;border:1px solid var(--border);border-radius:8px;background:#0c1510;color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:14px}
-.insight-message.error{border-color:#71343a;color:#ff9ca3}.insight-message.success{border-color:#176344;color:#70e0ad}
-.insight-empty{grid-column:1/-1}.insight-card .muted{font-size:10px}
-@media(max-width:700px){.insights-hero{padding:17px;flex-direction:column}.insights-grid{grid-template-columns:1fr}.insights-toolbar select,.insights-toolbar input{max-width:none;flex:1 1 140px}.insight-card{padding:15px}}
-
 @media(max-width:900px){.journal-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-substats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.cloud-sync-status{display:none}.journal-tools{grid-template-columns:1fr}.journal-substats{grid-template-columns:1fr 1fr}.journal-tools .primary-btn{width:100%}}
 .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
@@ -305,7 +277,6 @@ h1{font-size:22px}
     <button class="nav-link" data-page="journal">▤ Trading Journal</button>
     <button class="nav-link" data-page="calculator">⌗ Smart Lot Calculator</button>
     <button class="nav-link" data-page="watchlist">◈ Watchlist</button>
-    <button class="nav-link" data-page="insights">✦ Market Insights</button>
     <button class="nav-link" data-page="statistics">▥ Statistics</button>
   </nav>
   <div class="sidebar-bottom">
@@ -451,68 +422,6 @@ h1{font-size:22px}
   </div>
 </section>
 
-<section class="page" id="insights">
-  <div class="insights-hero">
-    <div>
-      <span class="insights-badge">✦ APEX MARKET DESK · FREE FOREVER</span>
-      <h1>Market Insights</h1>
-      <p>Important levels and market scenarios for Gold, Forex and Crypto. Published analysis is shared with all signed-in APEX users. Always wait for your own confirmation and manage risk.</p>
-    </div>
-    <span class="status-pill status-active">MANUAL UPDATES</span>
-  </div>
-
-  <div id="insightsSystemMessage" class="insight-message">Loading published market insights…</div>
-
-  <details class="panel insight-admin" id="insightAdminPanel" style="display:none" open>
-    <summary id="insightFormHeading">＋ Publish a market update</summary>
-    <form id="insightForm" class="insight-admin-form">
-      <input type="hidden" id="insightId">
-      <div class="form-grid">
-        <label>Market category
-          <select id="insightAssetClass" required><option value="Metals">Gold / Metals</option><option value="Forex">Forex</option><option value="Crypto">Crypto</option></select>
-        </label>
-        <label>Instrument / Symbol
-          <input id="insightSymbol" list="insightSymbols" maxlength="24" placeholder="XAUUSD" required>
-          <datalist id="insightSymbols"><option value="XAUUSD"><option value="XAGUSD"><option value="EURUSD"><option value="GBPUSD"><option value="USDJPY"><option value="BTCUSD"><option value="ETHUSD"><option value="SOLUSD"></datalist>
-        </label>
-        <label>Analysis date<input type="date" id="insightDate" required></label>
-        <label>Timeframe
-          <select id="insightTimeframe"><option>Intraday</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>Daily</option><option>Weekly</option></select>
-        </label>
-        <label>Market bias
-          <select id="insightBias"><option value="Neutral">Neutral</option><option value="Bullish">Bullish</option><option value="Bearish">Bearish</option></select>
-        </label>
-        <label>Entry / Focus zone<input id="insightEntryZone" maxlength="100" placeholder="e.g. 2640–2645"></label>
-        <label>Support levels<textarea id="insightSupports" rows="2" maxlength="500" placeholder="Separate levels with commas or new lines"></textarea></label>
-        <label>Resistance levels<textarea id="insightResistances" rows="2" maxlength="500" placeholder="Separate levels with commas or new lines"></textarea></label>
-        <label>Invalidation level<input id="insightInvalidation" maxlength="100" placeholder="Scenario invalidation"></label>
-        <label>Valid until (optional)<input type="date" id="insightExpiry"></label>
-      </div>
-      <label>Market analysis / scenario<textarea id="insightAnalysis" rows="5" maxlength="4000" placeholder="Explain the levels, conditions, confirmation and what would invalidate the idea…" required></textarea></label>
-      <label>One chart screenshot (PNG / JPG / WEBP, max 5 MB)
-        <input type="file" id="insightScreenshot" accept="image/png,image/jpeg,image/webp" required>
-      </label>
-      <img id="insightScreenshotPreview" class="insight-preview" alt="Selected chart screenshot preview">
-      <p class="hint" id="insightScreenshotHint">Exactly one screenshot is required for every published analysis.</p>
-      <div class="modal-actions">
-        <button type="button" class="outline-btn" id="cancelInsightEdit" style="display:none">Cancel edit</button>
-        <button type="submit" class="primary-btn" id="publishInsightBtn">Publish market update</button>
-      </div>
-      <p class="hint">Only publish levels you have checked. Avoid promises or guaranteed-return language. Publishing makes this analysis visible to all signed-in APEX users.</p>
-    </form>
-  </details>
-
-  <div class="insights-toolbar">
-    <select id="insightsAssetFilter" aria-label="Filter market category"><option value="All">All markets</option><option value="Metals">Gold / Metals</option><option value="Forex">Forex</option><option value="Crypto">Crypto</option></select>
-    <select id="insightsStatusFilter" aria-label="Filter publication status"><option value="active">Active updates</option><option value="all">All updates</option><option value="closed">Closed updates</option></select>
-    <input type="search" id="insightsSearch" placeholder="Search symbol or analysis…" aria-label="Search market insights">
-    <button class="outline-btn" id="refreshInsightsBtn" type="button">↻ Refresh</button>
-  </div>
-  <div id="insightsGrid" class="insights-grid"><div class="panel empty insight-empty">Loading updates…</div></div>
-  <p class="hint">Market insights are educational commentary, not investment advice or a signal service. Prices can move quickly; verify levels against your broker and use independent risk management.</p>
-</section>
-<div class="insight-image-viewer" id="insightImageViewer" role="dialog" aria-modal="true" aria-label="Chart screenshot"><button type="button" id="closeInsightImage">Close ✕</button><img id="insightImageViewerImg" alt="Full-size market analysis screenshot"></div>
-
 <section class="page" id="statistics">
   <div class="section-heading"><div><h1>Trading Statistics</h1><p>Understand your trading performance.</p></div></div>
   <div class="stats-grid">
@@ -624,19 +533,10 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_szHYhY6dqnmYJRpzIF4nVw_arJjjLhI";
 
-// Set this to the email address of the APEX publisher account.
-// The matching database policies are in APEX_Market_Insights_Setup.sql.
-const APEX_INSIGHTS_ADMIN_EMAIL = "SET_ADMIN_EMAIL_HERE";
-
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
-
-let currentAuthUser = null;
-let publishedInsights = [];
-let insightsTableReady = false;
-let insightsLoadMessage = "";
 
 
 
@@ -670,10 +570,7 @@ async function signIn(email, password) {
     return;
   }
 
-  // Supabase auth state listener will show the dashboard.
-}
-
-  
+  window.location.reload();
 }
 
 async function signOut() {
@@ -684,7 +581,7 @@ async function signOut() {
     return;
   }
 
-  // Supabase auth state listener will return to the login screen.
+  window.location.reload();
 }
 
 const $ = id => document.getElementById(id);
@@ -861,185 +758,6 @@ async function loadUserCloudData(user){
     setCloudStatus("error",(error.message||"Unable to load cloud data")+". Local data is still available.");
     renderAll();
   }
-}
-
-function isInsightsAdmin(){
-  const configured=(APEX_INSIGHTS_ADMIN_EMAIL||"").trim().toLowerCase();
-  return !!currentAuthUser?.email && configured!=="" && configured!=="set_admin_email_here" && currentAuthUser.email.toLowerCase()===configured;
-}
-
-function setInsightsMessage(message,type=""){
-  const el=$("insightsSystemMessage");
-  if(!el)return;
-  el.className="insight-message"+(type?" "+type:"");
-  el.textContent=message;
-}
-
-function formatInsightDate(value){
-  if(!value)return "Date not set";
-  const d=new Date(value+"T00:00:00");
-  return Number.isNaN(d.getTime())?value:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-}
-
-function renderInsights(){
-  const grid=$("insightsGrid");
-  if(!grid)return;
-  const asset=$("insightsAssetFilter")?.value||"All";
-  const status=$("insightsStatusFilter")?.value||"active";
-  const query=($("insightsSearch")?.value||"").trim().toLowerCase();
-  const filtered=publishedInsights.filter(item=>{
-    const categoryOK=asset==="All"||item.asset_class===asset;
-    const statusOK=status==="all"||(status==="active"?item.status==="active":item.status!=="active");
-    const searchText=[item.symbol,item.analysis,item.entry_zone,item.supports,item.resistances,item.bias].join(" ").toLowerCase();
-    return categoryOK&&statusOK&&(!query||searchText.includes(query));
-  });
-  if(!filtered.length){
-    grid.innerHTML='<div class="panel empty insight-empty">No market updates match this filter yet.</div>';
-    return;
-  }
-  grid.innerHTML=filtered.map(item=>{
-    const bias=(item.bias||"Neutral").toLowerCase();
-    const statusClass=item.status==="active"?"active":item.status==="closed"?"closed":"expired";
-    const canManage=isInsightsAdmin();
-    const level=(label,value)=>`<div class="insight-level"><span>${label}</span><strong>${escapeHTML(value||"—")}</strong></div>`;
-    const actions=canManage?`<div class="insight-actions"><button class="action-btn" data-insight-edit="${escapeHTML(item.id)}">Edit</button><button class="action-btn" data-insight-status="${escapeHTML(item.id)}" data-next-status="${item.status==="active"?"closed":"active"}">${item.status==="active"?"Mark closed":"Reopen"}</button><button class="action-btn delete-btn" data-insight-delete="${escapeHTML(item.id)}">Delete</button></div>`:"";
-    return `<article class="insight-card">
-      <div class="insight-card-top"><div><div class="insight-symbol">${escapeHTML(item.symbol)}</div><div class="insight-meta">${escapeHTML(item.asset_class)} · ${escapeHTML(item.timeframe||"Intraday")} · ${formatInsightDate(item.analysis_date)}</div></div><div style="display:grid;gap:6px;justify-items:end"><span class="bias-pill bias-${bias}">${escapeHTML(item.bias||"Neutral")}</span><span class="status-pill status-${statusClass}">${escapeHTML(item.status||"active").toUpperCase()}</span></div></div>
-      <div class="insight-levels">${level("Entry / Focus zone",item.entry_zone)}${level("Invalidation",item.invalidation)}${level("Support",item.supports)}${level("Resistance",item.resistances)}</div>
-      ${item.screenshot_path?`<div class="insight-screenshot-wrap"><img class="insight-screenshot" src="${supabaseClient.storage.from("apex-insight-screenshots").getPublicUrl(item.screenshot_path).data.publicUrl}" data-insight-image alt="${escapeHTML(item.symbol)} analysis screenshot" loading="lazy"><div class="insight-screenshot-note">Chart screenshot · Click to enlarge</div></div>`:""}
-      <div class="insight-analysis">${escapeHTML(item.analysis||"")}</div>
-      <div class="insight-card-footer"><span class="muted">Published ${formatInsightDate((item.published_at||item.created_at||"").slice(0,10))}${item.expiry_date?" · Valid until "+formatInsightDate(item.expiry_date):""}</span>${actions}</div>
-    </article>`;
-  }).join("");
-}
-
-function resetInsightForm(){
-  $("insightForm")?.reset();
-  const preview=$("insightScreenshotPreview");if(preview){preview.src="";preview.classList.remove("show");}
-  $("insightScreenshot").required=true;
-  $("insightScreenshotHint").textContent="Exactly one screenshot is required for every published analysis.";
-  $("insightId").value="";
-  $("insightDate").value=new Date().toISOString().slice(0,10);
-  $("insightFormHeading").textContent="＋ Publish a market update";
-  $("publishInsightBtn").textContent="Publish market update";
-  $("cancelInsightEdit").style.display="none";
-}
-
-async function loadMarketInsights(){
-  if(!currentAuthUser){
-    publishedInsights=[];renderInsights();
-    setInsightsMessage("Sign in to APEX to view shared Market Insights.");
-    return;
-  }
-  setInsightsMessage("Loading shared market updates…");
-  const {data:rows,error}=await supabaseClient.from("apex_market_insights").select("*").order("published_at",{ascending:false});
-  if(error){
-    insightsTableReady=false;
-    publishedInsights=[];
-    renderInsights();
-    const missing=error.code==="42P01"||/relation .* does not exist|schema cache/i.test(error.message||"");
-    const msg=missing?"Market Insights database is not set up yet. Run the supplied APEX_Market_Insights_Setup.sql in Supabase SQL Editor, then refresh.":"Unable to load shared insights: "+(error.message||"Unknown database error");
-    setInsightsMessage(msg,"error");
-    return;
-  }
-  insightsTableReady=true;
-  publishedInsights=Array.isArray(rows)?rows:[];
-  renderInsights();
-  setInsightsMessage(publishedInsights.length?"Shared market updates are up to date.":"No market updates published yet. APEX Market Insights is ready.","success");
-}
-
-function editMarketInsight(id){
-  if(!isInsightsAdmin())return;
-  const item=publishedInsights.find(x=>x.id===id);
-  if(!item)return;
-  $("insightId").value=item.id;
-  $("insightAssetClass").value=item.asset_class||"Metals";
-  $("insightSymbol").value=item.symbol||"";
-  $("insightDate").value=item.analysis_date||new Date().toISOString().slice(0,10);
-  $("insightTimeframe").value=item.timeframe||"Intraday";
-  $("insightBias").value=item.bias||"Neutral";
-  $("insightEntryZone").value=item.entry_zone||"";
-  $("insightSupports").value=item.supports||"";
-  $("insightResistances").value=item.resistances||"";
-  $("insightInvalidation").value=item.invalidation||"";
-  $("insightExpiry").value=item.expiry_date||"";
-  $("insightAnalysis").value=item.analysis||"";
-  $("insightScreenshot").value="";
-  $("insightScreenshot").required=!item.screenshot_path;
-  const preview=$("insightScreenshotPreview");
-  if(item.screenshot_path){preview.src=supabaseClient.storage.from("apex-insight-screenshots").getPublicUrl(item.screenshot_path).data.publicUrl;preview.classList.add("show");$("insightScreenshotHint").textContent="Current screenshot is attached. Choose one new image only if you want to replace it.";}else{preview.src="";preview.classList.remove("show");$("insightScreenshotHint").textContent="This older analysis has no screenshot. Add exactly one screenshot before saving.";}
-  $("insightFormHeading").textContent="✎ Edit published market update";
-  $("publishInsightBtn").textContent="Save changes";
-  $("cancelInsightEdit").style.display="inline-block";
-  $("insightAdminPanel").open=true;
-  $("insightAdminPanel").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-async function saveMarketInsight(event){
-  event.preventDefault();
-  if(!isInsightsAdmin()){setInsightsMessage("This account is not authorized to publish market updates.","error");return;}
-  if(!insightsTableReady){setInsightsMessage("Set up the shared Market Insights table first, then refresh.","error");return;}
-  const file=$("insightScreenshot").files[0]||null;
-  const id=$("insightId").value;
-  const existing=id?publishedInsights.find(x=>x.id===id):null;
-  if(!file&&!existing?.screenshot_path){setInsightsMessage("Please upload exactly one chart screenshot for this analysis.","error");return;}
-  if(file){
-    const allowed=["image/png","image/jpeg","image/webp"];
-    if(!allowed.includes(file.type)){setInsightsMessage("Use PNG, JPG or WEBP screenshot only.","error");return;}
-    if(file.size>5*1024*1024){setInsightsMessage("Screenshot must be 5 MB or smaller.","error");return;}
-  }
-  const symbol=$("insightSymbol").value.trim().toUpperCase();
-  const payload={
-    asset_class:$("insightAssetClass").value,symbol,
-    analysis_date:$("insightDate").value,timeframe:$("insightTimeframe").value,
-    bias:$("insightBias").value,entry_zone:$("insightEntryZone").value.trim(),
-    supports:$("insightSupports").value.trim(),resistances:$("insightResistances").value.trim(),
-    invalidation:$("insightInvalidation").value.trim(),expiry_date:$("insightExpiry").value||null,
-    analysis:$("insightAnalysis").value.trim(),status:"active",published_by:currentAuthUser.email,
-    published_at:new Date().toISOString(),updated_at:new Date().toISOString()
-  };
-  if(!symbol||!payload.analysis_date||!payload.analysis){setInsightsMessage("Please complete the symbol, analysis date and market analysis.","error");return;}
-  $("publishInsightBtn").disabled=true;$("publishInsightBtn").textContent=id?"Saving…":"Uploading & publishing…";
-  let uploadedPath=null;
-  try{
-    if(file){
-      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-      const storageId=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
-      uploadedPath=`${currentAuthUser.id}/${storageId}.${ext}`;
-      const {error:uploadError}=await supabaseClient.storage.from("apex-insight-screenshots").upload(uploadedPath,file,{contentType:file.type,upsert:false});
-      if(uploadError)throw uploadError;
-      payload.screenshot_path=uploadedPath;
-    }else if(existing?.screenshot_path){payload.screenshot_path=existing.screenshot_path;}
-    const result=id
-      ?await supabaseClient.from("apex_market_insights").update(payload).eq("id",id).select().single()
-      :await supabaseClient.from("apex_market_insights").insert(payload).select().single();
-    if(result.error)throw result.error;
-    if(file&&existing?.screenshot_path&&existing.screenshot_path!==uploadedPath){
-      const {error:removeError}=await supabaseClient.storage.from("apex-insight-screenshots").remove([existing.screenshot_path]);
-      if(removeError)console.warn("Old screenshot cleanup failed:",removeError.message);
-    }
-    resetInsightForm();await loadMarketInsights();
-    setInsightsMessage(id?"Market update and its screenshot saved.":"Market update and its screenshot published to APEX.","success");
-  }catch(error){
-    if(uploadedPath)await supabaseClient.storage.from("apex-insight-screenshots").remove([uploadedPath]);
-    console.error("APEX insight publish failed:",error);
-    setInsightsMessage("Could not publish: "+(error.message||"Check Storage bucket and admin policies."),"error");
-  }finally{$("publishInsightBtn").disabled=false;$("publishInsightBtn").textContent=$("insightId").value?"Save changes":"Publish market update";}
-}
-
-async function updateMarketInsightStatus(id,status){
-  if(!isInsightsAdmin())return;
-  const {error}=await supabaseClient.from("apex_market_insights").update({status,updated_at:new Date().toISOString()}).eq("id",id);
-  if(error){setInsightsMessage("Could not update status: "+error.message,"error");return;}
-  await loadMarketInsights();
-}
-
-async function deleteMarketInsight(id){
-  if(!isInsightsAdmin()||!confirm("Delete this published market update permanently?"))return;
-  const {error}=await supabaseClient.from("apex_market_insights").delete().eq("id",id);
-  if(error){setInsightsMessage("Could not delete update: "+error.message,"error");return;}
-  await loadMarketInsights();
-  setInsightsMessage("Market update deleted.","success");
 }
 
 function money(amount){
@@ -1241,7 +959,7 @@ function showPage(page){
   const titles={
     dashboard:"Dashboard",journal:"Trading Journal",
     calculator:"Smart Lot Calculator",watchlist:"Market Watchlist",
-    insights:"APEX Market Insights",statistics:"Trading Statistics",settings:"Capital Management"
+    statistics:"Trading Statistics",settings:"Capital Management"
   };
   $("pageTitle").textContent=titles[page];
   $("sidebar").classList.remove("open");
@@ -1475,33 +1193,6 @@ $("calculateBtn").addEventListener("click",()=>{
 });
 syncInstrumentPreset();
 
-// Market Insights: shared, manually published analysis.
-$("insightForm").addEventListener("submit",saveMarketInsight);
-$("insightScreenshot").addEventListener("change",()=>{
-  const file=$("insightScreenshot").files[0];const preview=$("insightScreenshotPreview");
-  if(!file){preview.src="";preview.classList.remove("show");return;}
-  if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){$("insightScreenshot").value="";preview.src="";preview.classList.remove("show");setInsightsMessage("Choose one PNG, JPG or WEBP image up to 5 MB.","error");return;}
-  preview.src=URL.createObjectURL(file);preview.classList.add("show");
-});
-
-function closeInsightImageViewer(){$("insightImageViewer").classList.remove("show");$("insightImageViewerImg").src="";}
-$("closeInsightImage").addEventListener("click",closeInsightImageViewer);
-$("insightImageViewer").addEventListener("click",e=>{if(e.target===$("insightImageViewer"))closeInsightImageViewer();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInsightImageViewer();});
-$("cancelInsightEdit").addEventListener("click",resetInsightForm);
-$("refreshInsightsBtn").addEventListener("click",loadMarketInsights);
-["insightsAssetFilter","insightsStatusFilter"].forEach(id=>$(id).addEventListener("change",renderInsights));
-$("insightsSearch").addEventListener("input",renderInsights);
-$("insightsGrid").addEventListener("click",event=>{
-  const edit=event.target.closest("[data-insight-edit]");
-  const status=event.target.closest("[data-insight-status]");
-  const del=event.target.closest("[data-insight-delete]");
-  if(edit)editMarketInsight(edit.dataset.insightEdit);
-  if(status)updateMarketInsightStatus(status.dataset.insightStatus,status.dataset.nextStatus);
-  if(del)deleteMarketInsight(del.dataset.insightDelete);
-});
-resetInsightForm();
-
 $("menuBtn").addEventListener("click",()=>{
   $("sidebar").classList.toggle("open");
 });
@@ -1518,26 +1209,21 @@ async function checkAuthSession() {
   if(error){console.error(error);setCloudStatus("error",error.message);return;}
   const session=sessionData.session;
   const loggedIn=!!session;
-  currentAuthUser=session?.user||null;
   $("authScreen").style.display=loggedIn?"none":"flex";
   $("appRoot").style.display=loggedIn?"flex":"none";
-  $("insightAdminPanel").style.display=isInsightsAdmin()?"block":"none";
-  if(session?.user){await loadUserCloudData(session.user);await loadMarketInsights();}
-  else{activeUserId=null;lastCloudLoadUser=null;publishedInsights=[];setCloudStatus("local","Sign in to enable cloud sync.");renderInsights();setInsightsMessage("Sign in to APEX to view shared Market Insights.");}
+  if(session?.user)await loadUserCloudData(session.user);
+  else{activeUserId=null;lastCloudLoadUser=null;setCloudStatus("local","Sign in to enable cloud sync.");}
 }
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
   const loggedIn=!!session;
-  currentAuthUser=session?.user||null;
   $("authScreen").style.display=loggedIn?"none":"flex";
   $("appRoot").style.display=loggedIn?"flex":"none";
-  $("insightAdminPanel").style.display=isInsightsAdmin()?"block":"none";
   if(session?.user){
     // Defer Supabase data calls until the auth callback has completed.
-    Promise.resolve().then(async()=>{await loadUserCloudData(session.user);await loadMarketInsights();});
+    Promise.resolve().then(()=>loadUserCloudData(session.user));
   }else if(event==="SIGNED_OUT"){
     activeUserId=null;lastCloudLoadUser=null;clearTimeout(cloudSaveTimer);
-    publishedInsights=[];renderInsights();setInsightsMessage("Sign in to APEX to view shared Market Insights.");
     setCloudStatus("local","Signed out. Local data remains on this browser.");
   }
 });
