@@ -1,0 +1,1546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>APEX Trader Hub</title>
+
+<style>
+:root{
+  --bg:#080d0b;--surface:#101713;--surface2:#151f19;
+  --border:#26352c;--green:#19c783;--text:#edf5ef;
+  --muted:#8b9b90;--red:#f16c76;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0c120e;border-right:1px solid var(--border);padding:25px 16px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:10;transition:.25s}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 35px}
+.brand-icon{width:42px;height:42px;border-radius:12px;background:var(--green);color:#04130b;display:grid;place-items:center;font-size:24px;font-weight:900}
+.brand strong{font-size:21px;letter-spacing:2px;display:block}
+.brand small{font-size:9px;letter-spacing:3px;color:var(--muted)}
+.nav-label{color:var(--muted);font-size:10px;letter-spacing:2px;padding:0 12px 13px}
+nav{display:grid;gap:7px}
+.nav-link{background:none;border:0;color:#9aaba0;text-align:left;padding:13px 14px;border-radius:9px}
+.nav-link:hover,.nav-link.active{background:#14251b;color:var(--green)}
+.sidebar-bottom{margin-top:auto;padding:15px 10px;color:var(--muted);display:grid;gap:10px;font-size:11px}
+.free-tag{color:var(--green);font-size:10px;letter-spacing:1px}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
+.topbar{height:82px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 35px;background:#0b110e;position:sticky;top:0;z-index:5}
+.topbar h2{font-size:18px}.topbar p{font-size:11px;color:var(--muted);margin-top:5px}
+.menu-btn{display:none}
+.content{max-width:1450px;margin:auto;padding:32px 35px}
+.page{display:none}.page.active{display:block}
+.welcome,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.eyebrow{font-size:10px;color:var(--green);letter-spacing:2px}
+h1{font-size:27px;margin:9px 0}
+p,.muted{color:var(--muted);line-height:1.6}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:23px}
+.stat-card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:21px}
+.stat-card span,.result-box span,.capital-summary span{color:var(--muted);font-size:12px}
+.stat-card h2{font-size:25px;margin:13px 0 7px;overflow-wrap:anywhere}
+.stat-card small{color:var(--muted);font-size:11px}
+.stat-card.highlight{border-color:#167c55;background:linear-gradient(145deg,#11271b,#101713)}
+.stat-card.highlight h2,.positive{color:var(--green)!important}
+.negative{color:var(--red)!important}
+.panel{margin-bottom:22px}
+.panel h3{font-size:16px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.panel-heading p{font-size:11px;margin-top:5px}
+.primary-btn,.outline-btn{border:0;border-radius:8px;padding:11px 17px;font-weight:700;font-size:12px}
+.primary-btn{background:var(--green);color:#04130b}
+.primary-btn:hover{background:#43dfa0}
+.outline-btn{background:transparent;border:1px solid var(--border);color:var(--text)}
+.text-btn{background:none;border:0;color:var(--green);font-size:12px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:12px;border-bottom:1px solid var(--border)}
+td{padding:14px 12px;border-bottom:1px solid #1c2921;font-size:12px}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+.side-buy{color:var(--green)}.side-sell{color:var(--red)}
+.action-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:6px 9px;border-radius:5px;margin-right:4px;font-size:10px}
+.delete-btn{color:var(--red)}
+.compact .stat-card{padding:16px}.compact .stat-card h2{font-size:21px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:8px;color:#c5d2c9;font-size:12px;margin-bottom:16px}
+input,select,textarea{width:100%;background:#0b120e;border:1px solid var(--border);border-radius:7px;color:var(--text);padding:12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+input:disabled{opacity:.5}textarea{resize:vertical}
+.calculator-panel{max-width:800px}
+.apex-lot-panel{max-width:850px}.advanced-specs{margin:18px 0;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:9px}.advanced-specs summary{cursor:pointer;color:var(--green);font-size:12px;font-weight:700}.advanced-specs .hint{margin:10px 0}.apex-lot-panel .result-box h2{overflow-wrap:anywhere}.apex-lot-panel #lotResult{font-size:30px}.apex-lot-panel #calcMessage{padding:12px;border-radius:8px;background:#0b120e}.apex-lot-panel #calcMessage.error{color:var(--red);border:1px solid #71343a}.apex-lot-panel #calcMessage.success{color:var(--green);border:1px solid #176344}
+
+.result-grid,.capital-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:22px}
+.result-box,.capital-summary>div{padding:18px;background:var(--surface2);border-radius:9px}
+.result-box h2,.capital-summary h2{font-size:23px;color:var(--green);margin-top:10px}
+.hint{font-size:11px;margin-top:17px;line-height:1.7}
+.performance-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)}
+.performance-row:last-child{border:0}
+.settings-panel{max-width:650px}
+.settings-panel>label{margin-top:20px}
+.filter-select{max-width:180px}
+.watchlist-items{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.watch-item{display:flex;justify-content:space-between;align-items:center;padding:15px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;gap:10px}
+.watch-item strong{display:block;font-size:13px}
+.watch-item small{color:var(--muted);font-size:10px}
+.watch-item button{background:transparent;border:1px solid var(--border);color:var(--green);padding:7px 10px;border-radius:6px}
+.watch-item button.fav{background:#173324}
+.cloud-sync-status{font-size:10px;color:var(--muted);white-space:nowrap;padding:7px 9px;border:1px solid var(--border);border-radius:20px}.cloud-sync-status.syncing{color:#e7bd65}.cloud-sync-status.synced{color:var(--green)}.cloud-sync-status.error{color:var(--red)}
+.journal-tools{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:10px;margin-bottom:16px;align-items:center}.journal-tools input,.journal-tools select{margin:0}.journal-substats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.mini-stat{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:14px}.mini-stat span{display:block;color:var(--muted);font-size:11px}.mini-stat strong{display:block;font-size:18px;margin-top:7px}.trade-meta{color:var(--muted);font-size:10px;margin-top:4px}.pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#17271e;color:#a8c9b4;font-size:10px}.journal-photo{border:1px solid var(--border);background:var(--surface2);color:var(--green);padding:5px 7px;border-radius:5px;font-size:10px;margin-right:4px}.file-note{font-size:10px;color:var(--muted);margin-top:-8px;margin-bottom:14px}.photo-preview{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.photo-preview img{width:110px;height:75px;object-fit:cover;border-radius:7px;border:1px solid var(--border)}.journal-empty{display:none}.export-btn{white-space:nowrap}
+
+/* APEX Market Insights */
+.insights-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:24px;border:1px solid #244332;border-radius:14px;background:radial-gradient(circle at 90% 10%,#183c2a 0,transparent 38%),linear-gradient(135deg,#101c15,#0d1410);margin-bottom:20px}
+.insights-hero h1{margin:8px 0}.insights-hero p{max-width:650px;font-size:12px}
+.insights-badge{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:10px;letter-spacing:1.5px;font-weight:700}
+.insights-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.insights-toolbar select,.insights-toolbar input{max-width:220px;margin:0}
+.insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.insight-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}
+.insight-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+.insight-symbol{font-size:18px;font-weight:800;letter-spacing:.4px}.insight-meta{color:var(--muted);font-size:10px;margin-top:5px}
+.bias-pill,.status-pill{display:inline-flex;padding:5px 8px;border-radius:30px;font-size:10px;font-weight:700;white-space:nowrap}
+.bias-bullish{color:#42d99b;background:#123525}.bias-bearish{color:#ff8b93;background:#351b20}.bias-neutral{color:#e7c77d;background:#30291a}
+.status-pill{color:#9fb2a5;background:#1a2720}.status-active{color:#42d99b}.status-closed{color:#e7c77d}.status-expired{color:#aab4ad}
+.insight-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.insight-level{background:var(--surface2);border:1px solid #223229;border-radius:8px;padding:10px;min-width:0}
+.insight-level span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-level strong{font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.insight-screenshot-wrap{margin:14px 0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--surface2)}.insight-screenshot{display:block;width:100%;max-height:520px;object-fit:contain;cursor:zoom-in;background:#080d0a}.insight-screenshot-note{padding:7px 10px;color:var(--muted);font-size:10px}.insight-preview{display:none;max-width:100%;max-height:220px;margin:9px 0;border:1px solid var(--border);border-radius:8px}.insight-preview.show{display:block}.insight-image-viewer{position:fixed;inset:0;background:#000e;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.insight-image-viewer.show{display:flex}.insight-image-viewer img{max-width:96vw;max-height:92vh;object-fit:contain}.insight-image-viewer button{position:absolute;top:16px;right:20px;background:#18231d;color:#fff;border:1px solid #526357;border-radius:8px;padding:9px 13px;cursor:pointer}.insight-analysis{font-size:12px;line-height:1.65;color:#c6d3ca;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.insight-card-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px;margin-top:14px}
+.insight-actions{display:flex;gap:6px;flex-wrap:wrap}.insight-actions button{font-size:10px}
+.insight-admin{margin-bottom:18px;border-color:#27533c}.insight-admin summary{cursor:pointer;color:var(--green);font-weight:700;padding:2px}.insight-admin-form{margin-top:18px}
+.insight-admin-form .form-grid{gap:12px}.insight-admin-form label{margin-bottom:10px}
+.insight-message{padding:12px;border:1px solid var(--border);border-radius:8px;background:#0c1510;color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:14px}
+.insight-message.error{border-color:#71343a;color:#ff9ca3}.insight-message.success{border-color:#176344;color:#70e0ad}
+.insight-empty{grid-column:1/-1}.insight-card .muted{font-size:10px}
+@media(max-width:700px){.insights-hero{padding:17px;flex-direction:column}.insights-grid{grid-template-columns:1fr}.insights-toolbar select,.insights-toolbar input{max-width:none;flex:1 1 140px}.insight-card{padding:15px}}
+
+@media(max-width:900px){.journal-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-substats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cloud-sync-status{display:none}.journal-tools{grid-template-columns:1fr}.journal-substats{grid-template-columns:1fr 1fr}.journal-tools .primary-btn{width:100%}}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+.modal.show{display:flex}
+.modal-box{width:min(760px,100%);max-height:90vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:25px}
+.modal-heading{display:flex;justify-content:space-between;margin-bottom:23px}
+.modal-heading h2{font-size:20px;margin-bottom:5px}
+.modal-heading p{font-size:11px}
+.close-btn{background:none;color:var(--muted);border:0;font-size:20px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:15px}
+@media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:25px 20px}.topbar{padding:0 20px}}
+@media(max-width:700px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.menu-btn{display:block;background:none;border:0;color:var(--text);font-size:21px;margin-right:12px}
+.topbar{height:70px;padding:0 13px}
+.topbar>div{margin-right:auto}
+.topbar h2{font-size:15px}
+.topbar .primary-btn{padding:10px;font-size:10px}
+.content{padding:23px 13px}
+h1{font-size:22px}
+.welcome,.section-heading{align-items:flex-start;flex-wrap:wrap}
+.stats-grid{gap:9px}
+.stat-card{padding:14px}
+.stat-card h2{font-size:20px}
+.stat-card span{font-size:10px}
+.form-grid{grid-template-columns:1fr;gap:0}
+.watchlist-items{grid-template-columns:1fr}
+.panel{padding:15px}
+.modal-box{padding:18px}
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080d0b;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  background: #101713;
+  border: 1px solid #26352c;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-logo strong {
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: #19c783;
+}
+
+.auth-logo p {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.auth-card h2 {
+  margin-bottom: 8px;
+}
+
+.auth-card label {
+  margin-top: 18px;
+}
+
+.auth-card .primary-btn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.auth-switch button {
+  background: none;
+  border: 0;
+  color: #19c783;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <strong>APEX</strong>
+      <p>TRADER HUB</p>
+    </div>
+
+    <div id="loginPanel">
+      <h2>Welcome Back</h2>
+      <p>Login to access your trading workspace.</p>
+
+      <label>Email Address
+        <input type="email" id="loginEmail" placeholder="Enter email">
+      </label>
+
+      <label>Password
+        <input type="password" id="loginPassword" placeholder="Enter password">
+      </label>
+
+      <button class="primary-btn" onclick="handleLogin()">
+        Login to APEX
+      </button>
+
+      <div class="auth-switch">
+        New to APEX?
+        <button onclick="showAuthPanel('signupPanel')">Create Account</button>
+      </div>
+
+      <div class="auth-switch">
+        <button onclick="showAuthPanel('forgotPanel')">Forgot Password?</button>
+      </div>
+    </div>
+
+    <div id="signupPanel" style="display:none">
+      <h2>Create Account</h2>
+      <p>Start your trading journey with APEX.</p>
+
+      <label>Full Name
+        <input id="signupName" placeholder="Your name">
+      </label>
+
+      <label>Email Address
+        <input type="email" id="signupEmail" placeholder="Enter email">
+      </label>
+
+      <label>Password
+        <input type="password" id="signupPassword" placeholder="Minimum 6 characters">
+      </label>
+
+      <button class="primary-btn" onclick="handleSignup()">Create Account</button>
+
+      <div class="auth-switch">
+        Already registered?
+        <button onclick="showAuthPanel('loginPanel')">Login</button>
+      </div>
+    </div>
+
+    <div id="forgotPanel" style="display:none">
+      <h2>Reset Password</h2>
+      <p>Enter your registered email address.</p>
+
+      <label>Email Address
+        <input type="email" id="forgotEmail" placeholder="Enter email">
+      </label>
+
+      <button class="primary-btn" onclick="handleForgotPassword()">Send Reset Link</button>
+
+      <div class="auth-switch">
+        <button onclick="showAuthPanel('loginPanel')">Back to Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="appRoot" style="display:none">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">A</div>
+    <div><strong>APEX</strong><small>TRADER HUB</small></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav-link" data-page="journal">▤ Trading Journal</button>
+    <button class="nav-link" data-page="calculator">⌗ Smart Lot Calculator</button>
+    <button class="nav-link" data-page="watchlist">◈ Watchlist</button>
+    <button class="nav-link" data-page="insights">✦ Market Insights</button>
+    <button class="nav-link" data-page="statistics">▥ Statistics</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="free-tag">● APEX FREE EDITION</div>
+    <small>Trade Smarter. Track Better.</small>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button id="menuBtn" class="menu-btn">☰</button>
+  <div><h2 id="pageTitle">Dashboard</h2><p id="todayDate"></p></div>
+  <div id="cloudSyncStatus" class="cloud-sync-status" title="Cloud sync status">● Local</div><button class="primary-btn" id="quickAdd">+ Add Trade</button>
+</header>
+
+<div class="content">
+
+<section class="page active" id="dashboard">
+  <div class="welcome">
+    <div><span class="eyebrow">TRADING OVERVIEW</span><h1>Welcome to APEX.</h1><p>Your trading journey, all in one place.</p></div>
+    <button class="outline-btn" data-goto="settings">Edit Capital</button>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Initial Capital</span><h2 id="dashInitial">$0.00</h2><small>Starting capital</small></div>
+    <div class="stat-card highlight"><span>Current Capital</span><h2 id="dashCurrent">$0.00</h2><small>Initial capital + net P&L</small></div>
+    <div class="stat-card"><span>Net Profit / Loss</span><h2 id="dashPnl">$0.00</h2><small>Closed trades only</small></div>
+    <div class="stat-card"><span>Win Rate</span><h2 id="dashWinRate">0%</h2><small id="dashWins">0 winning trades</small></div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Recent Trades</h3><p>Your latest journal activity</p></div><button class="text-btn" data-goto="journal">View Journal →</button></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Strategy</th><th>P&L</th></tr></thead>
+      <tbody id="recentTrades"></tbody>
+    </table></div>
+    <div id="emptyRecent" class="empty">No trades yet. Add your first trade!</div>
+  </div>
+</section>
+
+<section class="page" id="journal">
+  <div class="section-heading"><div><h1>Trading Journal 2.0</h1><p>Record every decision. Review every outcome. Improve your execution.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="outline-btn export-btn" id="exportJournal">↓ Export CSV</button><button class="primary-btn" id="addTradeBtn">+ Add Trade</button></div></div>
+  <div class="stats-grid compact">
+    <div class="stat-card"><span>Total Trades</span><h2 id="journalTotal">0</h2></div>
+    <div class="stat-card"><span>Winners</span><h2 id="journalWins">0</h2></div>
+    <div class="stat-card"><span>Losers</span><h2 id="journalLosses">0</h2></div>
+    <div class="stat-card"><span>Net P&L</span><h2 id="journalPnl">$0.00</h2></div>
+  </div>
+  <div class="journal-substats">
+    <div class="mini-stat"><span>Win Rate</span><strong id="journalWinRate">0%</strong></div>
+    <div class="mini-stat"><span>Average R:R</span><strong id="journalAvgRR">—</strong></div>
+    <div class="mini-stat"><span>Open Trades</span><strong id="journalOpen">0</strong></div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Trade History</h3><p>Search, filter and review your executions</p></div></div>
+    <div class="journal-tools">
+      <input id="journalSearch" type="search" placeholder="Search pair, strategy or notes..." aria-label="Search trades">
+      <select id="journalStatusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>Closed</option><option>Open</option></select>
+      <select id="journalSideFilter" aria-label="Filter by side"><option value="All">All sides</option><option>Buy</option><option>Sell</option></select>
+      <select id="journalMarketFilter" aria-label="Filter by market"><option value="All">All markets</option><option>Forex</option><option>Metals</option><option>Indices</option><option>Crypto</option></select>
+      <button class="outline-btn" id="clearJournalFilters">Clear</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Market / Setup</th><th>Side</th><th>Entry → Exit</th><th>Lot</th><th>R:R</th><th>P&L</th><th>Evidence</th><th>Actions</th></tr></thead>
+      <tbody id="journalTrades"></tbody>
+    </table></div>
+    <div id="emptyJournal" class="empty">Your journal is empty. Add your first trade!</div>
+    <div id="noJournalResults" class="empty" style="display:none">No trades match these filters.</div>
+  </div>
+</section>
+
+<section class="page" id="calculator">
+  <div class="section-heading"><div><h1>APEX Smart Lot Calculator</h1><p>Know your position size before entering a trade.</p></div></div>
+  <div class="panel calculator-panel apex-lot-panel">
+    <div class="form-grid">
+      <label>Trading Instrument
+        <select id="calcInstrument">
+          <option value="XAUUSD" data-contract="100">Gold · XAUUSD</option>
+          <option value="EURUSD" data-contract="100000">EUR/USD</option>
+          <option value="GBPUSD" data-contract="100000">GBP/USD</option>
+          <option value="BTCUSD" data-contract="1">Bitcoin · BTCUSD</option>
+          <option value="ETHUSD" data-contract="1">Ethereum · ETHUSD</option>
+          <option value="NAS100" data-contract="0">NASDAQ · NAS100 (set contract)</option>
+          <option value="US30" data-contract="0">Dow Jones · US30 (set contract)</option>
+          <option value="CUSTOM" data-contract="0">Other instrument</option>
+        </select>
+      </label>
+      <label>Trade Direction
+        <select id="calcSide"><option value="Buy">Buy</option><option value="Sell">Sell</option></select>
+      </label>
+      <label>Account Balance (<span id="calcCurrencyLabel">USD</span>)
+        <input type="number" id="calcBalance" min="0" step="any" placeholder="Example: 1000">
+      </label>
+      <label>Risk Type
+        <select id="calcRiskMode"><option value="percent">Risk percentage</option><option value="fixed">Fixed amount</option></select>
+      </label>
+      <label id="calcRiskLabel">Risk Percentage (%)
+        <input type="number" id="calcRisk" min="0.01" max="100" step="any" value="1">
+      </label>
+      <label>Entry Price
+        <input type="number" id="calcEntry" min="0" step="any" placeholder="Example: 2650">
+      </label>
+      <label>Stop Loss Price
+        <input type="number" id="calcSL" min="0" step="any" placeholder="Example: 2655">
+      </label>
+    </div>
+    <details class="advanced-specs">
+      <summary>Advanced · Broker contract settings</summary>
+      <p class="hint">Use the contract size shown in your broker's symbol specifications. These presets are common examples, not guaranteed broker values.</p>
+      <div class="form-grid">
+        <label>Contract Size (units per 1 lot)
+          <input type="number" id="calcContract" min="0" step="any" value="100" placeholder="Example: 100">
+        </label>
+        <label>Lot Step
+          <input type="number" id="calcLotStep" min="0.000001" step="any" value="0.01">
+        </label>
+        <label>Minimum Lot
+          <input type="number" id="calcMinLot" min="0.000001" step="any" value="0.01">
+        </label>
+      </div>
+    </details>
+    <button class="primary-btn" id="calculateBtn">Calculate Recommended Lot</button>
+    <div class="result-grid">
+      <div class="result-box"><span>Recommended Position Size</span><h2 id="lotResult">—</h2></div>
+      <div class="result-box"><span>Maximum Planned Risk</span><h2 id="riskAmount">$0.00</h2></div>
+      <div class="result-box"><span>Stop Loss Distance</span><h2 id="slDistance">—</h2></div>
+      <div class="result-box"><span>Estimated Loss at SL</span><h2 id="estimatedLoss">—</h2></div>
+    </div>
+    <p id="calcMessage" class="hint" role="status">Enter your trade details to calculate position size. Standard contract presets may differ by broker.</p>
+    <p class="hint">Calculation assumes the instrument's profit/quote currency matches your account currency. Commission, spread, swaps, slippage and currency conversion are not included. Verify contract size and lot rules with your broker before trading.</p>
+  </div>
+</section>
+
+<section class="page" id="watchlist">
+  <div class="section-heading"><div><h1>Market Watchlist</h1><p>Forex, metals, indices and cryptocurrencies.</p></div>
+    <select id="marketFilter" class="filter-select">
+      <option value="All">All Markets</option><option value="Forex">Forex</option>
+      <option value="Metals">Metals</option><option value="Indices">Indices</option><option value="Crypto">Crypto</option>
+    </select>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><h3>Available Instruments</h3><p>Choose your favourite markets.</p></div></div>
+    <div id="watchlistItems" class="watchlist-items"></div>
+    <p class="hint">Prices are illustrative DEMO values, not live market quotes. Use your broker for actual prices.</p>
+  </div>
+</section>
+
+<section class="page" id="insights">
+  <div class="insights-hero">
+    <div>
+      <span class="insights-badge">✦ APEX MARKET DESK · FREE FOREVER</span>
+      <h1>Market Insights</h1>
+      <p>Important levels and market scenarios for Gold, Forex and Crypto. Published analysis is shared with all signed-in APEX users. Always wait for your own confirmation and manage risk.</p>
+    </div>
+    <span class="status-pill status-active">MANUAL UPDATES</span>
+  </div>
+
+  <div id="insightsSystemMessage" class="insight-message">Loading published market insights…</div>
+
+  <details class="panel insight-admin" id="insightAdminPanel" style="display:none" open>
+    <summary id="insightFormHeading">＋ Publish a market update</summary>
+    <form id="insightForm" class="insight-admin-form">
+      <input type="hidden" id="insightId">
+      <div class="form-grid">
+        <label>Market category
+          <select id="insightAssetClass" required><option value="Metals">Gold / Metals</option><option value="Forex">Forex</option><option value="Crypto">Crypto</option></select>
+        </label>
+        <label>Instrument / Symbol
+          <input id="insightSymbol" list="insightSymbols" maxlength="24" placeholder="XAUUSD" required>
+          <datalist id="insightSymbols"><option value="XAUUSD"><option value="XAGUSD"><option value="EURUSD"><option value="GBPUSD"><option value="USDJPY"><option value="BTCUSD"><option value="ETHUSD"><option value="SOLUSD"></datalist>
+        </label>
+        <label>Analysis date<input type="date" id="insightDate" required></label>
+        <label>Timeframe
+          <select id="insightTimeframe"><option>Intraday</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>Daily</option><option>Weekly</option></select>
+        </label>
+        <label>Market bias
+          <select id="insightBias"><option value="Neutral">Neutral</option><option value="Bullish">Bullish</option><option value="Bearish">Bearish</option></select>
+        </label>
+        <label>Entry / Focus zone<input id="insightEntryZone" maxlength="100" placeholder="e.g. 2640–2645"></label>
+        <label>Support levels<textarea id="insightSupports" rows="2" maxlength="500" placeholder="Separate levels with commas or new lines"></textarea></label>
+        <label>Resistance levels<textarea id="insightResistances" rows="2" maxlength="500" placeholder="Separate levels with commas or new lines"></textarea></label>
+        <label>Invalidation level<input id="insightInvalidation" maxlength="100" placeholder="Scenario invalidation"></label>
+        <label>Valid until (optional)<input type="date" id="insightExpiry"></label>
+      </div>
+      <label>Market analysis / scenario<textarea id="insightAnalysis" rows="5" maxlength="4000" placeholder="Explain the levels, conditions, confirmation and what would invalidate the idea…" required></textarea></label>
+      <label>One chart screenshot (PNG / JPG / WEBP, max 5 MB)
+        <input type="file" id="insightScreenshot" accept="image/png,image/jpeg,image/webp" required>
+      </label>
+      <img id="insightScreenshotPreview" class="insight-preview" alt="Selected chart screenshot preview">
+      <p class="hint" id="insightScreenshotHint">Exactly one screenshot is required for every published analysis.</p>
+      <div class="modal-actions">
+        <button type="button" class="outline-btn" id="cancelInsightEdit" style="display:none">Cancel edit</button>
+        <button type="submit" class="primary-btn" id="publishInsightBtn">Publish market update</button>
+      </div>
+      <p class="hint">Only publish levels you have checked. Avoid promises or guaranteed-return language. Publishing makes this analysis visible to all signed-in APEX users.</p>
+    </form>
+  </details>
+
+  <div class="insights-toolbar">
+    <select id="insightsAssetFilter" aria-label="Filter market category"><option value="All">All markets</option><option value="Metals">Gold / Metals</option><option value="Forex">Forex</option><option value="Crypto">Crypto</option></select>
+    <select id="insightsStatusFilter" aria-label="Filter publication status"><option value="active">Active updates</option><option value="all">All updates</option><option value="closed">Closed updates</option></select>
+    <input type="search" id="insightsSearch" placeholder="Search symbol or analysis…" aria-label="Search market insights">
+    <button class="outline-btn" id="refreshInsightsBtn" type="button">↻ Refresh</button>
+  </div>
+  <div id="insightsGrid" class="insights-grid"><div class="panel empty insight-empty">Loading updates…</div></div>
+  <p class="hint">Market insights are educational commentary, not investment advice or a signal service. Prices can move quickly; verify levels against your broker and use independent risk management.</p>
+</section>
+<div class="insight-image-viewer" id="insightImageViewer" role="dialog" aria-modal="true" aria-label="Chart screenshot"><button type="button" id="closeInsightImage">Close ✕</button><img id="insightImageViewerImg" alt="Full-size market analysis screenshot"></div>
+
+<section class="page" id="statistics">
+  <div class="section-heading"><div><h1>Trading Statistics</h1><p>Understand your trading performance.</p></div></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Total Trades</span><h2 id="statTotal">0</h2></div>
+    <div class="stat-card"><span>Win Rate</span><h2 id="statWinRate">0%</h2></div>
+    <div class="stat-card"><span>Total Profit</span><h2 id="statProfit">$0.00</h2></div>
+    <div class="stat-card"><span>Total Loss</span><h2 id="statLoss">$0.00</h2></div>
+    <div class="stat-card"><span>Average Win</span><h2 id="statAvgWin">$0.00</h2></div>
+    <div class="stat-card"><span>Average Loss</span><h2 id="statAvgLoss">$0.00</h2></div>
+  </div>
+  <div class="panel">
+    <h3>Performance Summary</h3>
+    <div class="performance-row"><span>Winning Trades</span><strong id="performanceWins">0</strong></div>
+    <div class="performance-row"><span>Losing Trades</span><strong id="performanceLosses">0</strong></div>
+    <div class="performance-row"><span>Break-even Trades</span><strong id="performanceBE">0</strong></div>
+    <div class="performance-row"><span>Net P&L</span><strong id="performanceNet">$0.00</strong></div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="section-heading"><div><h1>Capital Management</h1><p>Manage your trading account capital.</p></div></div>
+  <div class="panel settings-panel">
+    <h3>Account Capital</h3>
+    <p class="muted">Set or update your starting capital. Your trade history will remain saved.</p>
+    <label>Account Currency
+      <select id="currencySelect">
+        <option value="USD">USD ($)</option><option value="INR">INR (₹)</option>
+        <option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option>
+      </select>
+    </label>
+    <label>Initial Capital<input type="number" id="initialCapitalInput" min="0" step="any" placeholder="Enter starting capital"></label>
+    <button class="primary-btn" id="saveCapital">Save Capital</button>
+    <div class="capital-summary">
+      <div><span>Initial Capital</span><h2 id="settingsInitial">$0.00</h2></div>
+      <div><span>Current Capital</span><h2 id="settingsCurrent">$0.00</h2></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<div class="modal" id="tradeModal">
+<div class="modal-box">
+  <div class="modal-heading">
+    <div><h2 id="modalTitle">Add New Trade</h2><p>Enter your trade details below.</p></div>
+    <button class="close-btn" id="closeModal">✕</button>
+  </div>
+  <form id="tradeForm">
+    <input type="hidden" id="tradeId">
+    <div class="form-grid">
+      <label>Trade Date<input type="date" id="tradeDate" required></label>
+      <label>Market / Pair
+        <input list="marketOptions" id="tradeMarket" placeholder="XAUUSD" required>
+        <datalist id="marketOptions">
+          <option value="XAUUSD"><option value="XAGUSD"><option value="EURUSD">
+          <option value="GBPUSD"><option value="USDJPY"><option value="AUDUSD">
+          <option value="BTCUSD"><option value="ETHUSD"><option value="NAS100"><option value="US30">
+        </datalist>
+      </label>
+      <label>Trade Side<select id="tradeSide"><option>Buy</option><option>Sell</option></select></label>
+      <label>Trade Status<select id="tradeStatus"><option>Closed</option><option>Open</option></select></label>
+      <label>Entry Price<input type="number" id="tradeEntry" min="0" step="any"></label>
+      <label>Stop Loss<input type="number" id="tradeSL" min="0" step="any"></label>
+      <label>Take Profit<input type="number" id="tradeTP" min="0" step="any"></label>
+      <label>Exit Price<input type="number" id="tradeExit" min="0" step="any"></label>
+      <label>Lot / Quantity<input type="number" id="tradeLot" min="0" step="any"></label>
+      <label>Profit / Loss (<span id="currencyLabel">$</span>)<input type="number" id="tradePnl" step="any" placeholder="25 or -15"></label>
+      <label>Strategy<input type="text" id="tradeStrategy" placeholder="Example: Breakout"></label>
+      <label>Setup<select id="tradeSetup">
+        <option value="">Select setup</option><option>Support / Resistance</option>
+        <option>Trend Following</option><option>Liquidity Sweep</option>
+        <option>Breakout</option><option>Pullback</option><option>Other</option>
+      </select></label>
+      <label>Emotion<select id="tradeEmotion">
+        <option value="">Select emotion</option><option>Confident</option><option>Calm</option>
+        <option>Fearful</option><option>Greedy</option><option>Impatient</option>
+        <option>Revenge Trading</option><option>FOMO</option>
+      </select></label>
+      <label>Trading Session<select id="tradeSession"><option value="">Select session</option><option>Asian</option><option>London</option><option>New York</option><option>London / New York Overlap</option><option>Other</option></select></label>
+      <label>Risk / Reward<input type="text" id="tradeRR" placeholder="Example: 1:2"></label>
+      <label>Confidence (1–5)<select id="tradeConfidence"><option value="">Not rated</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Average</option><option value="4">4 · High</option><option value="5">5 · Very high</option></select></label>
+      <label>Execution Quality<select id="tradeExecution"><option value="">Select quality</option><option>Followed plan</option><option>Minor deviation</option><option>Major deviation</option><option>Impulse trade</option></select></label>
+      <label>Mistake (if any)<select id="tradeMistake"><option value="">No mistake selected</option><option>Early Entry</option><option>Late Entry</option><option>Moved Stop Loss</option><option>Exited Early</option><option>Overtrading</option><option>Revenge Trading</option><option>Ignored Setup Rules</option><option>Oversized Position</option><option>Other</option></select></label>
+    </div>
+    <label>Trade Notes<textarea id="tradeNotes" rows="3" placeholder="Why did you enter? What went well? What will you improve?"></textarea></label>
+    <div class="form-grid">
+      <label>Before Trade Screenshot<input type="file" id="tradeBeforeImage" accept="image/*"></label>
+      <label>After Trade Screenshot<input type="file" id="tradeAfterImage" accept="image/*"></label>
+    </div>
+    <p class="file-note">Images are compressed and saved in this browser with your journal data. Keep file sizes reasonable.</p>
+    <div id="tradePhotoPreview" class="photo-preview"></div>
+    <div class="modal-actions">
+      <button type="button" class="outline-btn" id="cancelTrade">Cancel</button>
+      <button type="submit" class="primary-btn">Save Trade</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<script>
+
+
+
+const SUPABASE_URL =
+  "https://wjkxwccpzwbooosvmyus.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_szHYhY6dqnmYJRpzIF4nVw_arJjjLhI";
+
+// Set this to the email address of the APEX publisher account.
+// The matching database policies are in APEX_Market_Insights_Setup.sql.
+const APEX_INSIGHTS_ADMIN_EMAIL = "SET_ADMIN_EMAIL_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentAuthUser = null;
+let publishedInsights = [];
+let insightsTableReady = false;
+let insightsLoadMessage = "";
+
+
+
+async function signUp(name, email, password) {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { display_name: name },
+      emailRedirectTo: "https://thetradingdeskgm-alt.github.io/apex-trader-hub/"
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Account created! Please verify your email.");
+  return data;
+}
+
+async function signIn(email, password) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  window.location.reload();
+}
+
+async function signOut() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  window.location.reload();
+}
+
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "apex_free_v1";
+let activeUserId = null;
+let cloudSaveTimer = null;
+let lastCloudLoadUser = null;
+let cloudSyncInFlight = false;
+let cloudSavePending = false;
+
+function setCloudStatus(state, message){
+  const el=$("cloudSyncStatus");if(!el)return;
+  el.className="cloud-sync-status "+state;
+  const labels={local:"● Local only",syncing:"◌ Syncing…",synced:"● Cloud synced",error:"! Sync issue"};
+  el.textContent=labels[state]||"● Local";
+  el.title=message||labels[state]||"Cloud sync status";
+}
+
+function userStorageKey(userId){return STORAGE_KEY+"_"+userId;}
+
+
+function showAuthPanel(panelId) {
+  ["loginPanel", "signupPanel", "forgotPanel"].forEach(id => {
+    document.getElementById(id).style.display =
+      id === panelId ? "block" : "none";
+  });
+}
+
+async function handleLogin() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password.");
+    return;
+  }
+
+  await signIn(email, password);
+}
+
+async function handleSignup() {
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  if (!name || !email || !password) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters.");
+    return;
+  }
+
+  await signUp(name, email, password);
+}
+
+async function handleForgotPassword() {
+  const email = document.getElementById("forgotEmail").value.trim();
+
+  if (!email) {
+    alert("Please enter your email.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://thetradingdeskgm-alt.github.io/apex-trader-hub/"
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Password reset link sent. Please check your email.");
+}
+
+const defaultData = {
+  initialCapital:0,currency:"USD",trades:[],
+  favourites:["XAUUSD","EURUSD","BTCUSD"]
+};
+
+let data;
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  data = {...defaultData,...(saved || {})};
+  if(!Array.isArray(data.trades))data.trades=[];
+  if(!Array.isArray(data.favourites))data.favourites=[...defaultData.favourites];
+} catch {
+  data={...defaultData,trades:[],favourites:[...defaultData.favourites]};
+}
+
+const markets=[
+["EURUSD","Forex","1.08450"],["GBPUSD","Forex","1.27100"],
+["USDJPY","Forex","149.250"],["AUDUSD","Forex","0.65400"],
+["NZDUSD","Forex","0.61200"],["USDCAD","Forex","1.36100"],
+["USDCHF","Forex","0.89100"],["EURJPY","Forex","161.850"],
+["GBPJPY","Forex","189.700"],["XAUUSD","Metals","2650.00"],
+["XAGUSD","Metals","31.250"],["NAS100","Indices","18250.00"],
+["US30","Indices","39000.00"],["SPX500","Indices","5200.00"],
+["GER40","Indices","18500.00"],["BTCUSD","Crypto","67000.00"],
+["ETHUSD","Crypto","3500.00"],["BNBUSD","Crypto","580.00"],
+["SOLUSD","Crypto","145.00"],["XRPUSD","Crypto","0.52"],
+["ADAUSD","Crypto","0.45"],["DOGEUSD","Crypto","0.15"],
+["LTCUSD","Crypto","80.00"]
+];
+
+function saveData(){
+  try{
+    const key=activeUserId?userStorageKey(activeUserId):STORAGE_KEY;
+    localStorage.setItem(key,JSON.stringify(data));
+  }catch(e){alert("Unable to save data. Browser storage may be full or disabled.");}
+  if(activeUserId){
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer=setTimeout(()=>saveDataToCloud(),900);
+  }
+}
+
+async function saveDataToCloud(){
+  if(!activeUserId)return;
+  if(cloudSyncInFlight){cloudSavePending=true;return;}
+  cloudSyncInFlight=true;setCloudStatus("syncing");
+  try{
+    const payload=JSON.parse(JSON.stringify(data));
+    const {error}=await supabaseClient.from("apex_user_data").upsert({
+      user_id:activeUserId,payload,updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(error)throw error;
+    setCloudStatus("synced","Your journal and settings are saved to your Supabase account.");
+  }catch(error){
+    console.error("APEX cloud sync failed:",error);
+    setCloudStatus("error",error.message||"Cloud sync failed. Your latest changes remain saved locally.");
+  }finally{
+    cloudSyncInFlight=false;
+    if(cloudSavePending){cloudSavePending=false;saveDataToCloud();}
+  }
+}
+
+async function loadUserCloudData(user){
+  if(!user?.id||lastCloudLoadUser===user.id)return;
+  lastCloudLoadUser=user.id;activeUserId=user.id;
+  setCloudStatus("syncing","Loading your account data…");
+  const personalKey=userStorageKey(user.id);
+  let localUserData=null;
+  try{localUserData=JSON.parse(localStorage.getItem(personalKey)||"null");}catch{}
+  let legacyData=null;
+  try{legacyData=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");}catch{}
+  try{
+    const {data:row,error}=await supabaseClient.from("apex_user_data")
+      .select("payload,updated_at").eq("user_id",user.id).maybeSingle();
+    if(error)throw error;
+    if(row?.payload&&typeof row.payload==="object"){
+      data={...defaultData,...row.payload};
+      if(!Array.isArray(data.trades))data.trades=[];
+      if(!Array.isArray(data.favourites))data.favourites=[...defaultData.favourites];
+      localStorage.setItem(personalKey,JSON.stringify(data));
+      setCloudStatus("synced","Loaded your latest cloud-saved journal.");
+    }else{
+      // First login: migrate this browser's existing data into this user's private cloud row.
+      const seed=localUserData||legacyData||data;
+      data={...defaultData,...seed};
+      if(!Array.isArray(data.trades))data.trades=[];
+      if(!Array.isArray(data.favourites))data.favourites=[...defaultData.favourites];
+      localStorage.setItem(personalKey,JSON.stringify(data));
+      await saveDataToCloud();
+      if(legacyData&&!localUserData)localStorage.removeItem(STORAGE_KEY);
+    }
+    renderAll();
+  }catch(error){
+    console.error("APEX cloud load failed:",error);
+    if(localUserData)data={...defaultData,...localUserData};
+    else if(legacyData)data={...defaultData,...legacyData};
+    setCloudStatus("error",(error.message||"Unable to load cloud data")+". Local data is still available.");
+    renderAll();
+  }
+}
+
+function isInsightsAdmin(){
+  const configured=(APEX_INSIGHTS_ADMIN_EMAIL||"").trim().toLowerCase();
+  return !!currentAuthUser?.email && configured!=="" && configured!=="set_admin_email_here" && currentAuthUser.email.toLowerCase()===configured;
+}
+
+function setInsightsMessage(message,type=""){
+  const el=$("insightsSystemMessage");
+  if(!el)return;
+  el.className="insight-message"+(type?" "+type:"");
+  el.textContent=message;
+}
+
+function formatInsightDate(value){
+  if(!value)return "Date not set";
+  const d=new Date(value+"T00:00:00");
+  return Number.isNaN(d.getTime())?value:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+}
+
+function renderInsights(){
+  const grid=$("insightsGrid");
+  if(!grid)return;
+  const asset=$("insightsAssetFilter")?.value||"All";
+  const status=$("insightsStatusFilter")?.value||"active";
+  const query=($("insightsSearch")?.value||"").trim().toLowerCase();
+  const filtered=publishedInsights.filter(item=>{
+    const categoryOK=asset==="All"||item.asset_class===asset;
+    const statusOK=status==="all"||(status==="active"?item.status==="active":item.status!=="active");
+    const searchText=[item.symbol,item.analysis,item.entry_zone,item.supports,item.resistances,item.bias].join(" ").toLowerCase();
+    return categoryOK&&statusOK&&(!query||searchText.includes(query));
+  });
+  if(!filtered.length){
+    grid.innerHTML='<div class="panel empty insight-empty">No market updates match this filter yet.</div>';
+    return;
+  }
+  grid.innerHTML=filtered.map(item=>{
+    const bias=(item.bias||"Neutral").toLowerCase();
+    const statusClass=item.status==="active"?"active":item.status==="closed"?"closed":"expired";
+    const canManage=isInsightsAdmin();
+    const level=(label,value)=>`<div class="insight-level"><span>${label}</span><strong>${escapeHTML(value||"—")}</strong></div>`;
+    const actions=canManage?`<div class="insight-actions"><button class="action-btn" data-insight-edit="${escapeHTML(item.id)}">Edit</button><button class="action-btn" data-insight-status="${escapeHTML(item.id)}" data-next-status="${item.status==="active"?"closed":"active"}">${item.status==="active"?"Mark closed":"Reopen"}</button><button class="action-btn delete-btn" data-insight-delete="${escapeHTML(item.id)}">Delete</button></div>`:"";
+    return `<article class="insight-card">
+      <div class="insight-card-top"><div><div class="insight-symbol">${escapeHTML(item.symbol)}</div><div class="insight-meta">${escapeHTML(item.asset_class)} · ${escapeHTML(item.timeframe||"Intraday")} · ${formatInsightDate(item.analysis_date)}</div></div><div style="display:grid;gap:6px;justify-items:end"><span class="bias-pill bias-${bias}">${escapeHTML(item.bias||"Neutral")}</span><span class="status-pill status-${statusClass}">${escapeHTML(item.status||"active").toUpperCase()}</span></div></div>
+      <div class="insight-levels">${level("Entry / Focus zone",item.entry_zone)}${level("Invalidation",item.invalidation)}${level("Support",item.supports)}${level("Resistance",item.resistances)}</div>
+      ${item.screenshot_path?`<div class="insight-screenshot-wrap"><img class="insight-screenshot" src="${supabaseClient.storage.from("apex-insight-screenshots").getPublicUrl(item.screenshot_path).data.publicUrl}" data-insight-image alt="${escapeHTML(item.symbol)} analysis screenshot" loading="lazy"><div class="insight-screenshot-note">Chart screenshot · Click to enlarge</div></div>`:""}
+      <div class="insight-analysis">${escapeHTML(item.analysis||"")}</div>
+      <div class="insight-card-footer"><span class="muted">Published ${formatInsightDate((item.published_at||item.created_at||"").slice(0,10))}${item.expiry_date?" · Valid until "+formatInsightDate(item.expiry_date):""}</span>${actions}</div>
+    </article>`;
+  }).join("");
+}
+
+function resetInsightForm(){
+  $("insightForm")?.reset();
+  const preview=$("insightScreenshotPreview");if(preview){preview.src="";preview.classList.remove("show");}
+  $("insightScreenshot").required=true;
+  $("insightScreenshotHint").textContent="Exactly one screenshot is required for every published analysis.";
+  $("insightId").value="";
+  $("insightDate").value=new Date().toISOString().slice(0,10);
+  $("insightFormHeading").textContent="＋ Publish a market update";
+  $("publishInsightBtn").textContent="Publish market update";
+  $("cancelInsightEdit").style.display="none";
+}
+
+async function loadMarketInsights(){
+  if(!currentAuthUser){
+    publishedInsights=[];renderInsights();
+    setInsightsMessage("Sign in to APEX to view shared Market Insights.");
+    return;
+  }
+  setInsightsMessage("Loading shared market updates…");
+  const {data:rows,error}=await supabaseClient.from("apex_market_insights").select("*").order("published_at",{ascending:false});
+  if(error){
+    insightsTableReady=false;
+    publishedInsights=[];
+    renderInsights();
+    const missing=error.code==="42P01"||/relation .* does not exist|schema cache/i.test(error.message||"");
+    const msg=missing?"Market Insights database is not set up yet. Run the supplied APEX_Market_Insights_Setup.sql in Supabase SQL Editor, then refresh.":"Unable to load shared insights: "+(error.message||"Unknown database error");
+    setInsightsMessage(msg,"error");
+    return;
+  }
+  insightsTableReady=true;
+  publishedInsights=Array.isArray(rows)?rows:[];
+  renderInsights();
+  setInsightsMessage(publishedInsights.length?"Shared market updates are up to date.":"No market updates published yet. APEX Market Insights is ready.","success");
+}
+
+function editMarketInsight(id){
+  if(!isInsightsAdmin())return;
+  const item=publishedInsights.find(x=>x.id===id);
+  if(!item)return;
+  $("insightId").value=item.id;
+  $("insightAssetClass").value=item.asset_class||"Metals";
+  $("insightSymbol").value=item.symbol||"";
+  $("insightDate").value=item.analysis_date||new Date().toISOString().slice(0,10);
+  $("insightTimeframe").value=item.timeframe||"Intraday";
+  $("insightBias").value=item.bias||"Neutral";
+  $("insightEntryZone").value=item.entry_zone||"";
+  $("insightSupports").value=item.supports||"";
+  $("insightResistances").value=item.resistances||"";
+  $("insightInvalidation").value=item.invalidation||"";
+  $("insightExpiry").value=item.expiry_date||"";
+  $("insightAnalysis").value=item.analysis||"";
+  $("insightScreenshot").value="";
+  $("insightScreenshot").required=!item.screenshot_path;
+  const preview=$("insightScreenshotPreview");
+  if(item.screenshot_path){preview.src=supabaseClient.storage.from("apex-insight-screenshots").getPublicUrl(item.screenshot_path).data.publicUrl;preview.classList.add("show");$("insightScreenshotHint").textContent="Current screenshot is attached. Choose one new image only if you want to replace it.";}else{preview.src="";preview.classList.remove("show");$("insightScreenshotHint").textContent="This older analysis has no screenshot. Add exactly one screenshot before saving.";}
+  $("insightFormHeading").textContent="✎ Edit published market update";
+  $("publishInsightBtn").textContent="Save changes";
+  $("cancelInsightEdit").style.display="inline-block";
+  $("insightAdminPanel").open=true;
+  $("insightAdminPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function saveMarketInsight(event){
+  event.preventDefault();
+  if(!isInsightsAdmin()){setInsightsMessage("This account is not authorized to publish market updates.","error");return;}
+  if(!insightsTableReady){setInsightsMessage("Set up the shared Market Insights table first, then refresh.","error");return;}
+  const file=$("insightScreenshot").files[0]||null;
+  const id=$("insightId").value;
+  const existing=id?publishedInsights.find(x=>x.id===id):null;
+  if(!file&&!existing?.screenshot_path){setInsightsMessage("Please upload exactly one chart screenshot for this analysis.","error");return;}
+  if(file){
+    const allowed=["image/png","image/jpeg","image/webp"];
+    if(!allowed.includes(file.type)){setInsightsMessage("Use PNG, JPG or WEBP screenshot only.","error");return;}
+    if(file.size>5*1024*1024){setInsightsMessage("Screenshot must be 5 MB or smaller.","error");return;}
+  }
+  const symbol=$("insightSymbol").value.trim().toUpperCase();
+  const payload={
+    asset_class:$("insightAssetClass").value,symbol,
+    analysis_date:$("insightDate").value,timeframe:$("insightTimeframe").value,
+    bias:$("insightBias").value,entry_zone:$("insightEntryZone").value.trim(),
+    supports:$("insightSupports").value.trim(),resistances:$("insightResistances").value.trim(),
+    invalidation:$("insightInvalidation").value.trim(),expiry_date:$("insightExpiry").value||null,
+    analysis:$("insightAnalysis").value.trim(),status:"active",published_by:currentAuthUser.email,
+    published_at:new Date().toISOString(),updated_at:new Date().toISOString()
+  };
+  if(!symbol||!payload.analysis_date||!payload.analysis){setInsightsMessage("Please complete the symbol, analysis date and market analysis.","error");return;}
+  $("publishInsightBtn").disabled=true;$("publishInsightBtn").textContent=id?"Saving…":"Uploading & publishing…";
+  let uploadedPath=null;
+  try{
+    if(file){
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const storageId=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+      uploadedPath=`${currentAuthUser.id}/${storageId}.${ext}`;
+      const {error:uploadError}=await supabaseClient.storage.from("apex-insight-screenshots").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+      if(uploadError)throw uploadError;
+      payload.screenshot_path=uploadedPath;
+    }else if(existing?.screenshot_path){payload.screenshot_path=existing.screenshot_path;}
+    const result=id
+      ?await supabaseClient.from("apex_market_insights").update(payload).eq("id",id).select().single()
+      :await supabaseClient.from("apex_market_insights").insert(payload).select().single();
+    if(result.error)throw result.error;
+    if(file&&existing?.screenshot_path&&existing.screenshot_path!==uploadedPath){
+      const {error:removeError}=await supabaseClient.storage.from("apex-insight-screenshots").remove([existing.screenshot_path]);
+      if(removeError)console.warn("Old screenshot cleanup failed:",removeError.message);
+    }
+    resetInsightForm();await loadMarketInsights();
+    setInsightsMessage(id?"Market update and its screenshot saved.":"Market update and its screenshot published to APEX.","success");
+  }catch(error){
+    if(uploadedPath)await supabaseClient.storage.from("apex-insight-screenshots").remove([uploadedPath]);
+    console.error("APEX insight publish failed:",error);
+    setInsightsMessage("Could not publish: "+(error.message||"Check Storage bucket and admin policies."),"error");
+  }finally{$("publishInsightBtn").disabled=false;$("publishInsightBtn").textContent=$("insightId").value?"Save changes":"Publish market update";}
+}
+
+async function updateMarketInsightStatus(id,status){
+  if(!isInsightsAdmin())return;
+  const {error}=await supabaseClient.from("apex_market_insights").update({status,updated_at:new Date().toISOString()}).eq("id",id);
+  if(error){setInsightsMessage("Could not update status: "+error.message,"error");return;}
+  await loadMarketInsights();
+}
+
+async function deleteMarketInsight(id){
+  if(!isInsightsAdmin()||!confirm("Delete this published market update permanently?"))return;
+  const {error}=await supabaseClient.from("apex_market_insights").delete().eq("id",id);
+  if(error){setInsightsMessage("Could not delete update: "+error.message,"error");return;}
+  await loadMarketInsights();
+  setInsightsMessage("Market update deleted.","success");
+}
+
+function money(amount){
+  try{
+    return new Intl.NumberFormat("en-US",{
+      style:"currency",currency:data.currency||"USD",
+      maximumFractionDigits:2
+    }).format(Number(amount)||0);
+  }catch{return "$"+(Number(amount)||0).toFixed(2)}
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function closedTrades(){
+  return data.trades.filter(t=>t.status==="Closed");
+}
+
+function getStats(){
+  const trades=closedTrades();
+  const profits=trades.filter(t=>t.pnl>0);
+  const losses=trades.filter(t=>t.pnl<0);
+  const breakeven=trades.filter(t=>t.pnl===0);
+  const profit=profits.reduce((sum,t)=>sum+t.pnl,0);
+  const loss=losses.reduce((sum,t)=>sum+t.pnl,0);
+  return {
+    trades,profits,losses,breakeven,profit,loss,
+    net:profit+loss,wins:profits.length,lossCount:losses.length,
+    winRate:trades.length?profits.length/trades.length*100:0,
+    avgWin:profits.length?profit/profits.length:0,
+    avgLoss:losses.length?loss/losses.length:0
+  };
+}
+
+function currentCapital(){
+  return Number(data.initialCapital)+getStats().net;
+}
+
+function renderDashboard(){
+  const s=getStats();
+  $("dashInitial").textContent=money(data.initialCapital);
+  $("dashCurrent").textContent=money(currentCapital());
+  $("dashPnl").textContent=money(s.net);
+  $("dashPnl").className=s.net>=0?"positive":"negative";
+  $("dashWinRate").textContent=s.winRate.toFixed(1)+"%";
+  $("dashWins").textContent=s.wins+" winning trades";
+
+  const recent=[...data.trades].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  $("recentTrades").innerHTML=recent.map(t=>`
+    <tr>
+      <td>${escapeHTML(t.date)}</td>
+      <td>${escapeHTML(t.market)}</td>
+      <td class="${t.side==="Buy"?"side-buy":"side-sell"}">${escapeHTML(t.side)}</td>
+      <td>${escapeHTML(t.strategy||"—")}</td>
+      <td class="${t.status==="Open"?"":t.pnl>=0?"positive":"negative"}">
+        ${t.status==="Open"?"OPEN":money(t.pnl)}
+      </td>
+    </tr>`).join("");
+  $("emptyRecent").style.display=recent.length?"none":"block";
+}
+
+function marketGroup(symbol){
+  const m=markets.find(x=>x[0]===symbol);
+  return m?m[1]:(/BTC|ETH|BNB|SOL|XRP|ADA|DOGE|LTC/.test(symbol)?"Crypto":symbol.includes("XAU")||symbol.includes("XAG")?"Metals":"Other");
+}
+function parseRR(value){
+  const m=String(value||"").match(/(?:1\s*:\s*)?(\d+(?:\.\d+)?)/);
+  return m?Number(m[1]):null;
+}
+function getFilteredTrades(){
+  const q=( $("journalSearch")?.value||"").trim().toLowerCase();
+  const status=$("journalStatusFilter")?.value||"All";
+  const side=$("journalSideFilter")?.value||"All";
+  const market=$("journalMarketFilter")?.value||"All";
+  return [...data.trades].filter(t=>{
+    const hay=[t.market,t.strategy,t.setup,t.notes,t.mistake,t.session].join(" ").toLowerCase();
+    return (!q||hay.includes(q))&&(status==="All"||t.status===status)&&(side==="All"||t.side===side)&&(market==="All"||marketGroup(t.market)===market);
+  }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+function renderJournal(){
+  const s=getStats();
+  $("journalTotal").textContent=data.trades.length;
+  $("journalWins").textContent=s.wins;
+  $("journalLosses").textContent=s.lossCount;
+  $("journalPnl").textContent=money(s.net);
+  $("journalPnl").className=s.net>=0?"positive":"negative";
+  $("journalWinRate").textContent=s.winRate.toFixed(1)+"%";
+  const rrValues=closedTrades().map(t=>parseRR(t.rr)).filter(v=>v!==null&&Number.isFinite(v));
+  $("journalAvgRR").textContent=rrValues.length?"1:"+(rrValues.reduce((a,b)=>a+b,0)/rrValues.length).toFixed(2):"—";
+  $("journalOpen").textContent=data.trades.filter(t=>t.status==="Open").length;
+  const sorted=getFilteredTrades();
+  $("journalTrades").innerHTML=sorted.map(t=>{
+    const evidence=[t.beforeImage?`<button class="journal-photo" data-photo="${escapeHTML(t.id)}" data-kind="before">Before</button>`:"",t.afterImage?`<button class="journal-photo" data-photo="${escapeHTML(t.id)}" data-kind="after">After</button>`:""].join("");
+    return `<tr>
+      <td>${escapeHTML(t.date)}</td>
+      <td><strong>${escapeHTML(t.market)}</strong><div class="trade-meta">${escapeHTML(t.setup||t.strategy||"—")} · ${escapeHTML(t.session||"Session N/A")}</div></td>
+      <td class="${t.side==="Buy"?"side-buy":"side-sell"}">${escapeHTML(t.side)}</td>
+      <td>${t.entry||"—"} → ${t.exit||"—"}</td><td>${t.lot||"—"}</td><td>${escapeHTML(t.rr||"—")}</td>
+      <td class="${t.status==="Open"?"":t.pnl>=0?"positive":"negative"}">${t.status==="Open"?"OPEN":money(t.pnl)}</td>
+      <td>${evidence||"—"}</td>
+      <td><button class="action-btn" data-edit="${escapeHTML(t.id)}">Edit</button><button class="action-btn delete-btn" data-delete="${escapeHTML(t.id)}">Delete</button></td>
+    </tr>`;
+  }).join("");
+  $("emptyJournal").style.display=data.trades.length?"none":"block";
+  $("noJournalResults").style.display=data.trades.length&&!sorted.length?"block":"none";
+}
+function renderTradePhotoPreview(trade){
+  const box=$("tradePhotoPreview"); if(!box)return;
+  box.innerHTML="";
+  [["Before",trade?.beforeImage],["After",trade?.afterImage]].forEach(([label,src])=>{
+    if(src){const wrap=document.createElement("div");const img=document.createElement("img");img.src=src;img.alt=label+" trade screenshot";wrap.append(img);const cap=document.createElement("div");cap.className="trade-meta";cap.textContent=label+" trade";wrap.append(cap);box.append(wrap);}
+  });
+}
+function readCompressedImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file){resolve(null);return;}
+    if(!file.type.startsWith("image/")){reject(new Error("Please select a valid image file."));return;}
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("Could not read the selected image."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("Could not process the selected image."));
+      img.onload=()=>{
+        const scale=Math.min(1,1200/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.72));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function exportJournalCSV(){
+  const rows=getFilteredTrades();
+  if(!rows.length){alert("No trades to export.");return;}
+  const columns=["date","market","side","status","entry","sl","tp","exit","lot","pnl","strategy","setup","session","emotion","confidence","execution","mistake","rr","notes"];
+  const csv=[columns.join(","),...rows.map(t=>columns.map(k=>`"${String(t[k]??"").replace(/"/g,'""')}"`).join(","))].join("\r\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="apex-trading-journal.csv";a.click();URL.revokeObjectURL(url);
+}
+
+function renderStatistics(){
+  const s=getStats();
+  $("statTotal").textContent=data.trades.length;
+  $("statWinRate").textContent=s.winRate.toFixed(1)+"%";
+  $("statProfit").textContent=money(s.profit);
+  $("statLoss").textContent=money(s.loss);
+  $("statAvgWin").textContent=money(s.avgWin);
+  $("statAvgLoss").textContent=money(s.avgLoss);
+  $("performanceWins").textContent=s.wins;
+  $("performanceLosses").textContent=s.lossCount;
+  $("performanceBE").textContent=s.breakeven.length;
+  $("performanceNet").textContent=money(s.net);
+}
+
+function renderCapital(){
+  $("initialCapitalInput").value=data.initialCapital;
+  $("currencySelect").value=data.currency;
+  $("settingsInitial").textContent=money(data.initialCapital);
+  $("settingsCurrent").textContent=money(currentCapital());
+  $("currencyLabel").textContent=data.currency;
+  $("calcBalance").value=currentCapital();
+}
+
+function renderWatchlist(){
+  const category=$("marketFilter").value;
+  const filtered=markets.filter(m=>category==="All"||m[1]===category);
+  $("watchlistItems").innerHTML=filtered.map(m=>{
+    const fav=data.favourites.includes(m[0]);
+    return `<div class="watch-item">
+      <div><strong>${m[0]}</strong><small>${m[1]} · DEMO PRICE</small></div>
+      <div style="text-align:right"><strong>${m[2]}</strong>
+        <button class="${fav?"fav":""}" data-fav="${m[0]}">${fav?"★ Saved":"☆ Add"}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderAll(){
+  renderDashboard();
+  renderJournal();
+  renderStatistics();
+  renderCapital();
+  renderWatchlist();
+  saveData();
+}
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-link").forEach(b=>b.classList.remove("active"));
+  if(!$(page))return;
+  $(page).classList.add("active");
+  const nav=document.querySelector(`[data-page="${page}"]`);
+  if(nav)nav.classList.add("active");
+  const titles={
+    dashboard:"Dashboard",journal:"Trading Journal",
+    calculator:"Smart Lot Calculator",watchlist:"Market Watchlist",
+    insights:"APEX Market Insights",statistics:"Trading Statistics",settings:"Capital Management"
+  };
+  $("pageTitle").textContent=titles[page];
+  $("sidebar").classList.remove("open");
+}
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+document.querySelectorAll("[data-goto]").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.goto));
+});
+
+function openModal(trade=null){
+  $("tradeForm").reset();
+  $("tradeId").value=trade?.id||"";
+  $("modalTitle").textContent=trade?"Edit Trade":"Add New Trade";
+  $("tradeDate").value=trade?.date||new Date().toISOString().slice(0,10);
+  $("tradeMarket").value=trade?.market||"";
+  $("tradeSide").value=trade?.side||"Buy";
+  $("tradeStatus").value=trade?.status||"Closed";
+  $("tradeEntry").value=trade?.entry??"";
+  $("tradeSL").value=trade?.sl??"";
+  $("tradeTP").value=trade?.tp??"";
+  $("tradeExit").value=trade?.exit??"";
+  $("tradeLot").value=trade?.lot??"";
+  $("tradePnl").value=trade?.pnl??"";
+  $("tradeStrategy").value=trade?.strategy||"";
+  $("tradeSetup").value=trade?.setup||"";
+  $("tradeEmotion").value=trade?.emotion||"";
+  $("tradeSession").value=trade?.session||"";
+  $("tradeRR").value=trade?.rr||"";
+  $("tradeConfidence").value=trade?.confidence||"";
+  $("tradeExecution").value=trade?.execution||"";
+  $("tradeMistake").value=trade?.mistake||"";
+  $("tradeNotes").value=trade?.notes||"";
+  $("tradeBeforeImage").value=""; $("tradeAfterImage").value="";
+  renderTradePhotoPreview(trade);
+  updatePnlInput();
+  $("tradeModal").classList.add("show");
+}
+
+function closeModal(){$("tradeModal").classList.remove("show")}
+
+function updatePnlInput(){
+  const isOpen=$("tradeStatus").value==="Open";
+  $("tradePnl").disabled=isOpen;
+  if(isOpen)$("tradePnl").value="";
+}
+
+$("quickAdd").addEventListener("click",()=>openModal());
+$("addTradeBtn").addEventListener("click",()=>openModal());
+$("closeModal").addEventListener("click",closeModal);
+$("cancelTrade").addEventListener("click",closeModal);
+$("tradeStatus").addEventListener("change",updatePnlInput);
+$("tradeModal").addEventListener("click",e=>{
+  if(e.target===$("tradeModal"))closeModal();
+});
+
+$("tradeForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const id=$("tradeId").value||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+  const status=$("tradeStatus").value;
+  const trade={
+    id,date:$("tradeDate").value,
+    market:$("tradeMarket").value.trim().toUpperCase(),
+    side:$("tradeSide").value,status,
+    entry:Number($("tradeEntry").value)||0,
+    sl:Number($("tradeSL").value)||0,
+    tp:Number($("tradeTP").value)||0,
+    exit:Number($("tradeExit").value)||0,
+    lot:Number($("tradeLot").value)||0,
+    pnl:status==="Open"?0:(Number($("tradePnl").value)||0),
+    strategy:$("tradeStrategy").value.trim(),
+    setup:$("tradeSetup").value,
+    emotion:$("tradeEmotion").value,
+    session:$("tradeSession").value,
+    confidence:$("tradeConfidence").value,
+    execution:$("tradeExecution").value,
+    mistake:$("tradeMistake").value,
+    rr:$("tradeRR").value.trim(),
+    notes:$("tradeNotes").value.trim(),
+    beforeImage:data.trades.find(t=>t.id===id)?.beforeImage||null,
+    afterImage:data.trades.find(t=>t.id===id)?.afterImage||null
+  };
+  if(!trade.date||!trade.market){
+    alert("Please enter trade date and market.");return;
+  }
+  const saveBtn=$("tradeForm").querySelector('button[type="submit"]');
+  const oldSaveLabel=saveBtn.textContent;saveBtn.disabled=true;saveBtn.textContent="Saving...";
+  try{
+    const before=await readCompressedImage($("tradeBeforeImage").files[0]);
+    const after=await readCompressedImage($("tradeAfterImage").files[0]);
+    if(before)trade.beforeImage=before;
+    if(after)trade.afterImage=after;
+  }catch(err){alert(err.message);saveBtn.disabled=false;saveBtn.textContent=oldSaveLabel;return;}
+  saveBtn.disabled=false;saveBtn.textContent=oldSaveLabel;
+  const index=data.trades.findIndex(t=>t.id===id);
+  if(index>=0)data.trades[index]=trade;
+  else data.trades.push(trade);
+  closeModal();
+  renderAll();
+});
+
+$("journalTrades").addEventListener("click",e=>{
+  const editId=e.target.dataset.edit;
+  const deleteId=e.target.dataset.delete;
+  if(editId){
+    const trade=data.trades.find(t=>t.id===editId);
+    if(trade)openModal(trade);
+  }
+  if(deleteId&&confirm("Delete this trade permanently?")){
+    data.trades=data.trades.filter(t=>t.id!==deleteId);
+    renderAll();
+  }
+});
+["journalSearch","journalStatusFilter","journalSideFilter","journalMarketFilter"].forEach(id=>$(id).addEventListener(id==="journalSearch"?"input":"change",renderJournal));
+$("clearJournalFilters").addEventListener("click",()=>{
+  $("journalSearch").value="";$("journalStatusFilter").value="All";$("journalSideFilter").value="All";$("journalMarketFilter").value="All";renderJournal();
+});
+$("exportJournal").addEventListener("click",exportJournalCSV);
+$("journalTrades").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-photo]");if(!btn)return;
+  const trade=data.trades.find(t=>t.id===btn.dataset.photo);if(!trade)return;
+  const src=btn.dataset.kind==="before"?trade.beforeImage:trade.afterImage;
+  if(!src)return;
+  const w=window.open();if(w){w.document.write(`<title>Trade Screenshot</title><img src="${src}" style="max-width:100%;height:auto;display:block;margin:auto;background:#111">`);w.document.close();}
+});
+
+$("saveCapital").addEventListener("click",()=>{
+  const amount=Number($("initialCapitalInput").value);
+  if(!Number.isFinite(amount)||amount<0){
+    alert("Please enter a valid capital amount.");return;
+  }
+  data.initialCapital=amount;
+  data.currency=$("currencySelect").value;
+  renderAll();
+  alert("Capital settings saved successfully!");
+});
+
+$("currencySelect").addEventListener("change",e=>{
+  data.currency=e.target.value;
+  renderAll();
+});
+
+$("marketFilter").addEventListener("change",renderWatchlist);
+$("watchlistItems").addEventListener("click",e=>{
+  const symbol=e.target.dataset.fav;
+  if(!symbol)return;
+  if(data.favourites.includes(symbol)){
+    data.favourites=data.favourites.filter(s=>s!==symbol);
+  }else data.favourites.push(symbol);
+  renderWatchlist();
+  saveData();
+});
+
+// APEX Smart Lot Calculator
+const calcInstrument=$("calcInstrument");
+const calcCurrency=(data.currency||"USD").toUpperCase();
+$("calcCurrencyLabel").textContent=calcCurrency;
+$("calcBalance").placeholder="Example: 1000";
+function syncInstrumentPreset(){
+  const opt=calcInstrument.options[calcInstrument.selectedIndex];
+  const preset=Number(opt.dataset.contract)||0;
+  $("calcContract").value=preset||"";
+  $("calcCurrencyLabel").textContent=(data.currency||"USD").toUpperCase();
+  clearLotResult();
+}
+function clearLotResult(){
+  $("lotResult").textContent="—";
+  $("riskAmount").textContent=money(0);
+  $("slDistance").textContent="—";
+  $("estimatedLoss").textContent="—";
+  $("calcMessage").className="hint";
+  $("calcMessage").textContent="Enter your trade details to calculate position size. Standard contract presets may differ by broker.";
+}
+calcInstrument.addEventListener("change",syncInstrumentPreset);
+$("calcRiskMode").addEventListener("change",()=>{
+  const fixed=$("calcRiskMode").value==="fixed";
+  $("calcRiskLabel").firstChild.textContent=fixed?"Fixed Risk Amount ("+((data.currency||"USD").toUpperCase())+")":"Risk Percentage (%)";
+  $("calcRisk").max=fixed?"":"100";
+  $("calcRisk").value=fixed?"10":"1";
+  clearLotResult();
+});
+$("calculateBtn").addEventListener("click",()=>{
+  const balance=Number($("calcBalance").value);
+  const riskInput=Number($("calcRisk").value);
+  const entry=Number($("calcEntry").value);
+  const sl=Number($("calcSL").value);
+  const side=$("calcSide").value;
+  const contract=Number($("calcContract").value);
+  const lotStep=Number($("calcLotStep").value);
+  const minLot=Number($("calcMinLot").value);
+  const mode=$("calcRiskMode").value;
+  const currency=(data.currency||"USD").toUpperCase();
+  const msg=$("calcMessage");
+  const fail=(message)=>{clearLotResult();msg.className="hint error";msg.textContent=message;};
+
+  if(!Number.isFinite(balance)||balance<=0||!Number.isFinite(riskInput)||riskInput<=0||
+     (mode==="percent"&&riskInput>100)||!Number.isFinite(entry)||entry<=0||
+     !Number.isFinite(sl)||sl<=0){fail("Please enter valid balance, risk, entry and stop-loss values.");return;}
+  if((side==="Buy"&&sl>=entry)||(side==="Sell"&&sl<=entry)){
+    fail(side+" trade: Stop Loss must be "+(side==="Buy"?"below":"above")+" the entry price.");return;
+  }
+  if(currency!=="USD"){
+    fail("Your account currency is "+currency+". This calculator's current instrument profiles calculate USD-quoted P/L only. Currency conversion is needed before a reliable lot size can be shown.");return;
+  }
+  if(!Number.isFinite(contract)||contract<=0||!Number.isFinite(lotStep)||lotStep<=0||!Number.isFinite(minLot)||minLot<=0){
+    fail("Broker contract size, lot step and minimum lot are required. Open Advanced · Broker contract settings and enter the values from your broker.");return;
+  }
+  const riskMoney=mode==="percent"?balance*riskInput/100:riskInput;
+  const distance=Math.abs(entry-sl);
+  // Valid for USD-quoted instruments when quote currency and account currency are both USD.
+  const rawLots=riskMoney/(distance*contract);
+  const lots=Math.floor((rawLots+1e-10)/lotStep)*lotStep;
+  const decimals=Math.min(8,Math.max(0,(String(lotStep).split(".")[1]||"").length));
+  const roundedLots=Number(lots.toFixed(decimals));
+  const actualLoss=roundedLots*distance*contract;
+  $("riskAmount").textContent=money(riskMoney);
+  $("slDistance").textContent=distance.toFixed(5).replace(/0+$/,'').replace(/\.$/,'');
+  if(roundedLots<minLot){
+    $("lotResult").textContent="Below minimum";
+    $("estimatedLoss").textContent="—";
+    msg.className="hint error";
+    msg.textContent="Calculated size is "+rawLots.toFixed(6)+" lots, below your broker's minimum lot ("+minLot+"). Do not force the minimum lot: it would exceed your selected risk.";
+    return;
+  }
+  $("lotResult").textContent=roundedLots.toFixed(decimals)+" LOT";
+  $("estimatedLoss").textContent=money(actualLoss);
+  msg.className="hint success";
+  msg.textContent="Calculated using "+contract+" units per 1 lot and lot step "+lotStep+". Verify these specifications in your broker platform. Estimated loss excludes fees, spread and slippage.";
+});
+syncInstrumentPreset();
+
+// Market Insights: shared, manually published analysis.
+$("insightForm").addEventListener("submit",saveMarketInsight);
+$("insightScreenshot").addEventListener("change",()=>{
+  const file=$("insightScreenshot").files[0];const preview=$("insightScreenshotPreview");
+  if(!file){preview.src="";preview.classList.remove("show");return;}
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){$("insightScreenshot").value="";preview.src="";preview.classList.remove("show");setInsightsMessage("Choose one PNG, JPG or WEBP image up to 5 MB.","error");return;}
+  preview.src=URL.createObjectURL(file);preview.classList.add("show");
+});
+$("insightGrid").addEventListener("click",event=>{const img=event.target.closest("[data-insight-image]");if(!img)return;$("insightImageViewerImg").src=img.src;$("insightImageViewer").classList.add("show");});
+function closeInsightImageViewer(){$("insightImageViewer").classList.remove("show");$("insightImageViewerImg").src="";}
+$("closeInsightImage").addEventListener("click",closeInsightImageViewer);
+$("insightImageViewer").addEventListener("click",e=>{if(e.target===$("insightImageViewer"))closeInsightImageViewer();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInsightImageViewer();});
+$("cancelInsightEdit").addEventListener("click",resetInsightForm);
+$("refreshInsightsBtn").addEventListener("click",loadMarketInsights);
+["insightsAssetFilter","insightsStatusFilter"].forEach(id=>$(id).addEventListener("change",renderInsights));
+$("insightsSearch").addEventListener("input",renderInsights);
+$("insightsGrid").addEventListener("click",event=>{
+  const edit=event.target.closest("[data-insight-edit]");
+  const status=event.target.closest("[data-insight-status]");
+  const del=event.target.closest("[data-insight-delete]");
+  if(edit)editMarketInsight(edit.dataset.insightEdit);
+  if(status)updateMarketInsightStatus(status.dataset.insightStatus,status.dataset.nextStatus);
+  if(del)deleteMarketInsight(del.dataset.insightDelete);
+});
+resetInsightForm();
+
+$("menuBtn").addEventListener("click",()=>{
+  $("sidebar").classList.toggle("open");
+});
+
+$("todayDate").textContent=new Date().toLocaleDateString("en-IN",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+});
+
+renderAll();
+showPage("dashboard");
+
+async function checkAuthSession() {
+  const {data:sessionData,error}=await supabaseClient.auth.getSession();
+  if(error){console.error(error);setCloudStatus("error",error.message);return;}
+  const session=sessionData.session;
+  const loggedIn=!!session;
+  currentAuthUser=session?.user||null;
+  $("authScreen").style.display=loggedIn?"none":"flex";
+  $("appRoot").style.display=loggedIn?"flex":"none";
+  $("insightAdminPanel").style.display=isInsightsAdmin()?"block":"none";
+  if(session?.user){await loadUserCloudData(session.user);await loadMarketInsights();}
+  else{activeUserId=null;lastCloudLoadUser=null;publishedInsights=[];setCloudStatus("local","Sign in to enable cloud sync.");renderInsights();setInsightsMessage("Sign in to APEX to view shared Market Insights.");}
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  const loggedIn=!!session;
+  currentAuthUser=session?.user||null;
+  $("authScreen").style.display=loggedIn?"none":"flex";
+  $("appRoot").style.display=loggedIn?"flex":"none";
+  $("insightAdminPanel").style.display=isInsightsAdmin()?"block":"none";
+  if(session?.user){
+    // Defer Supabase data calls until the auth callback has completed.
+    Promise.resolve().then(async()=>{await loadUserCloudData(session.user);await loadMarketInsights();});
+  }else if(event==="SIGNED_OUT"){
+    activeUserId=null;lastCloudLoadUser=null;clearTimeout(cloudSaveTimer);
+    publishedInsights=[];renderInsights();setInsightsMessage("Sign in to APEX to view shared Market Insights.");
+    setCloudStatus("local","Signed out. Local data remains on this browser.");
+  }
+});
+
+checkAuthSession();
+
+</script>
+</body>
+</html>
