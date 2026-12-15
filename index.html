@@ -670,6 +670,9 @@ async function signIn(email, password) {
     return;
   }
 
+  // Supabase auth state listener will show the dashboard.
+}
+
   
 }
 
@@ -681,7 +684,7 @@ async function signOut() {
     return;
   }
 
-  window.location.reload();
+  // Supabase auth state listener will return to the login screen.
 }
 
 const $ = id => document.getElementById(id);
@@ -1480,7 +1483,7 @@ $("insightScreenshot").addEventListener("change",()=>{
   if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){$("insightScreenshot").value="";preview.src="";preview.classList.remove("show");setInsightsMessage("Choose one PNG, JPG or WEBP image up to 5 MB.","error");return;}
   preview.src=URL.createObjectURL(file);preview.classList.add("show");
 });
-$("insightGrid").addEventListener("click",event=>{const img=event.target.closest("[data-insight-image]");if(!img)return;$("insightImageViewerImg").src=img.src;$("insightImageViewer").classList.add("show");});
+
 function closeInsightImageViewer(){$("insightImageViewer").classList.remove("show");$("insightImageViewerImg").src="";}
 $("closeInsightImage").addEventListener("click",closeInsightImageViewer);
 $("insightImageViewer").addEventListener("click",e=>{if(e.target===$("insightImageViewer"))closeInsightImageViewer();});
